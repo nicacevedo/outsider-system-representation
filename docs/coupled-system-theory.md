@@ -293,3 +293,7 @@ For optimized value changes across interventions, if $|\widehat v_\theta(c_i)-v_
 3. Compare the literal-coefficient quotient with more economical behavior-preserving quotients that remove redundant constraints; certify approximation error including common feasibility and reoptimized responses.
 4. Develop scalable regret separation and certified lower/upper bounds for the outer problem, including solver gaps. Compare partitioned LPs against global optimization and exact small cases.
 5. Measure full resource costs, including independent scientific response modules and certificate generation, in an empirical application; the benchmark's costs are illustrative only.
+
+## 13. December 12 extension and clarification
+
+[Constructive theory IV](behavior-and-certificates.md) supplies a conditional quantitative regret bound for affine uncertain constraint matrices by explicitly repairing relaxed comparators using a uniform strict-feasibility margin. Without a uniform margin, a compact closed joint comparator graph still yields qualitative uniform convergence for the stated affine setting, but not a computable rate or same-mechanism repair. It also characterizes minimum linear rank for feasible behavior with fixed normals, allowing redundant coefficients to be eliminated. These results extend, rather than remove, the restrictions in Sections 4 and 10. See [research audit](research-audit.md) for the validated scope and next implementation gates.
