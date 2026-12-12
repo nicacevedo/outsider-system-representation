@@ -158,3 +158,19 @@ The [constructive information note](constructive-information.md) gives exact res
 | B3 Outer selection and certification | Exact cell/library baselines and upper/lower distinctions | Implement coupled multi-device benchmark, measured resource costs and deliberate coverage-failure tests |
 
 These are research gates, not promises of universal results. The exact characterizations and example are substantive mathematical progress but use familiar tools; originality must be tested against existing work on test cover, robust decision-region determination, optimal recovery, parametric optimization and data informativity. The recommended immediate project is a multi-device polyhedral system with partial information and intervention families, so the theory can be compared to strong direct robust and model-reduction baselines. Earlier status tables describe the stage at which they were written.
+
+## 10. Fifth-stage results: coupled-system certificates and information timing
+
+The [coupled-system theory](coupled-system-theory.md) extends the earlier constructive class to uncertain physical right-hand sides. It provides exact common feasibility and regret LPs for fixed slopes, a convergent uniform McCormick certificate for correlated cost/capacity uncertainty, a nonanticipative finite-stage regret recursion, an exact literal-coefficient quotient retaining feasibility and observation maps, and conditional inner–outer regret bounds. The [coupled benchmark](coupled-benchmark.md) and [verification code](verify-coupled.py) evaluate 24 finite experiment/decoder designs and seven timing schedules using exact fractions. They show that accurate outcomes on retained actions do not ensure accurate native optimized economic responses, and that eventual knowledge does not replace timely knowledge.
+
+| Direction | New result or diagnostic | Highest-value unresolved gate |
+| --- | --- | --- |
+| A1 Evidence and query identification | Independent effects of capacity and effectiveness measurements; joint projected observation/response quotient | Extend to bounded/noisy and correlated evidence, model discrepancy, assumption frontiers |
+| A2 Structural representation | Exact feasibility-preserving affine quotient and native scarcity-signal counterexample | Minimal behavior-preserving quotient, beyond literal coefficient preservation; cost of joint projection |
+| A3 Implementability | Exact common RHS feasibility, staged nonanticipative benchmark | Continuously uncertain constraint matrices, verified repair/recourse, partial observation |
+| A4 Economic/counterfactual fidelity | Paired oracle value changes, exact demonstration of aggregation-induced scarcity error | Endogenous prices and regime-aware marginal and finite effects |
+| B1 Compositional fidelity | Conditional inner–outer comparator repair and outcome-error bounds | Compute uniform local and coupling constants for meaningful interconnected models |
+| B2 Acquisition | Exact prospective experiment/decoder selection and information timing | Adaptive experiment selection with noisy action-dependent observations and statistical validity |
+| B3 Computation/certification | Exact uncertain-RHS LPs and quantitative partitioned LP gap | Implement general separation/relaxation algorithm with independently verified solver bounds, assess scalability |
+
+Do not attribute the capabilities of a full external evaluator to a cheap reduced model. The benchmark explicitly prices that module and demonstrates a break-even threshold. Actual resource costs, general nonlinear extensions, real-system evidence and originality remain unresolved. The next recommended restricted problem is a continuously uncertain coupled system with nontrivial uncertain constraint coefficients, bounded correlated measurements and explicitly priced, observation-respecting recourse. Compare actual native and package-level query errors, and include deliberate structural coverage failures.
