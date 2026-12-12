@@ -3,7 +3,6 @@ All costs integer, all uncertainty set-valued, no probabilities.
 """
 from functools import lru_cache
 from itertools import product
-from math import inf
 
 DEMAND=(1,2,3)
 CAP=4
@@ -101,6 +100,7 @@ def main():
         print('worst',max(out))
         vals[mode]=(ub,actual)
         assert actual<=ub
+    assert vals=={'exact':(6,6),'rect':(12,10),'forget':(12,12)}
     assert vals['exact'][0]==vals['exact'][1]
     assert vals['exact'][0]<=vals['rect'][0]<=vals['forget'][0]
 
@@ -148,8 +148,9 @@ def check_restricted():
             if policy is not None:
                 def dp(t,V): return threshold,dict(policy[t])[V]
                 actual=max(z[0] for z in replay(dp,mode))
-                assert actual==threshold
+                assert actual==threshold=={'exact':6,'rect':10,'forget':12}[mode]
                 break
+        else: raise AssertionError('No feasible restricted threshold found')
 
 def witness_check():
     # Removing true worlds from the evaluation is a relaxation; keep ROOT as
@@ -209,6 +210,30 @@ def query_checks():
         print('terminal radii (history, grouped, outer)',mode,results)
 
 
+def branch_checks():
+    expected={'exact':(8,8,6,None,6), 'rect':(8,28,10,12,10),
+              'forget':(8,27,12,12,12)}
+    for mode in expected:
+        dp=solver(mode); outer={ROOT}; true={ROOT:set(ROOT)}
+        for t in range(len(DEMAND)):
+            outer={close(Z,mode) for V in outer for y,Z in transitions(V,t,dp(t,V)[1])}
+            groups={}
+            for V,S in true.items():
+                a=dp(t,V)[1]; branches=dict(transitions(V,t,a))
+                for s in S:
+                    sn=step(s,a,t); z=close(branches[sn[3]+sn[1]],mode)
+                    groups.setdefault(z,set()).add(sn)
+            true=groups
+        assert set(true)<=outer
+        assert all(S<=set(Z) for Z,S in true.items())
+        got=(len(true),len(outer),max(max(map(regret,z)) for z in true),
+             max((max(map(regret,z)) for z in outer-set(true)),default=None),
+             max(max(map(regret,s)) for s in true.values()))
+        assert got==expected[mode]
+        print('terminal branches (genuine, outer, reached UB, artificial UB, actual)',mode,got)
+
+
 if __name__=='__main__':
     main(); check_restricted(); witness_check(); query_checks()
+    branch_checks()
     print('All dynamic assertions passed.')
