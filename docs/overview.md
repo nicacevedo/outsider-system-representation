@@ -12,6 +12,10 @@ Two limitations must be separated:
 - **Epistemic:** evidence may not identify the system or even the answer to a specific query.
 - **Computational:** even sufficiently understood mechanisms may be too expensive to represent or optimize directly.
 
+## Current entry point
+
+Read [canonical theory](canonical-theory.md) for the consolidated problem definition, prospective guarantees and dependency map; [research audit](research-audit.md) for the December 12 validation record, literature correction and prioritized research gates; and [constructive theory IV](behavior-and-certificates.md) for the minimum behavioral-rank and uncertain-matrix regret results. The earlier documents are development records; the canonical formulation takes precedence where notation or scope differs.
+
 ## Core formulation
 
 Let $S^\dagger$ denote the unknown system, $I$ the evidence and assumptions, $\mathcal U(I)$ the evidence-supported set of plausible systems, $\mathcal Q$ the intended query family, and $\mathfrak R_m$ a representation package indexed by design choices $m$. For query $q$ and fidelity criterion $k$, let $\ell_{q,k}(\mathfrak R_m,S)$ measure the inadequacy of its answer or implemented decision under system $S$.
@@ -61,3 +65,7 @@ Optimization queries embed model-specific optimization problems, but simulations
 ## Status and scope
 
 Research concept and mathematical synthesis, not a validated software implementation or a claim of established novelty. The documents distinguish standard mathematical results from proposed methodology and open problems. Analytical toy benchmarks and reproducible numerical cross-checks are included; no application-specific data, validated general implementation or empirical real-system guarantees are included yet. The framework is domain-agnostic; energy and infrastructure examples are illustrative.
+
+## Reproduce the validation
+
+The two existing verification scripts were rerun from byte-identical copies of their committed blobs and passed. The independent [verify-audit.py](verify-audit.py) also passed. See [research audit](research-audit.md) for exact hashes, environment and limitations.
