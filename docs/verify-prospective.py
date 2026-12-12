@@ -135,6 +135,14 @@ def main():
         got=min((c,s) for c,s,v in designs if all(x<=y for x,y in zip(v,tol)))
         assert got==(cost,T),(name,got)
         print(name,got)
+    # Equal current summaries need not support future evidence updates.
+    T=('capacity','reference')
+    y0=(F(3,2),F(0)); y1=(F(49,32),F(1,32))
+    assert capacity_interval(T,y0)==capacity_interval(T,y1)==(F(23,16),F(25,16))
+    # A later exact bias observation b=0 is compatible with both histories,
+    # but identifies different B=m. Keeping only (L,U) cannot update correctly.
+    assert all(abs(y[1])<=ETA for y in (y0,y1)) and y0[0]!=y1[0]
+    print('Equal current intervals, different B after exact bias=0:',y0[0],y1[0])
     print('All prospective design assertions passed.')
 
 
