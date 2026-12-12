@@ -178,3 +178,7 @@ This is a definition of the research program. The project has useful exact restr
 ## Constructive implementation notes: adaptive continuation and approximation
 
 [Constructive theory VII](sequential-representation.md) supplies an exact finite robust design recursion with observed transition costs, stopping and irreversible commitments, an executable continuation quotient reference, and a safe conservative update rule based on extensive uncertainty-set closure. It emphasizes that a current scientific representation may be insufficient for future evidence updates, and that infinite conservative cost is an unresolved/insufficient certificate rather than a general impossibility result.
+
+## Constructive implementation notes: dynamic representation loss
+
+[Constructive theory VIII](dynamic-approximation.md) refines the error decomposition for fixed sequential summary/update and safety architectures: exact information floor, best actual restricted-controller regret, returned-policy regret and outer certification conservatism. Its finite reference algorithm enforces one action per summary across genuine histories and separates artificial observation branches from uncertainty within genuinely reached summaries. It supplies conditional metric bounds on terminal loss and scalar response inflation.
