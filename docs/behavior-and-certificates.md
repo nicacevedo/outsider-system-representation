@@ -164,3 +164,7 @@ For strict feasibility, do not use an additive regret allowance to excuse infeas
 - Rockafellar & Wets (1998), *Variational Analysis*; Bonnans & Shapiro (2000), *Perturbation Analysis of Optimization Problems*: behavior and solution stability.
 
 These restricted characterizations and bounds are useful next steps in the project. Their novelty must be assessed against parametric-programming, set-membership and robust-regret literature. The broader challenge is a jointly evidence-supported representation with uncertain nonlinear constraints, compositional interfaces, sequential information and economic/causal response requirements; none is solved in full by these lemmas.
+
+## Implementation extension (December 12)
+
+[Constructive theory V](joint-evidence-and-certification.md) implements exact small-instance dual-support and active-region enumeration for Proposition 9, verifies LP upper bounds using nonnegative rational dual proposals and exact box residuals, and combines these upper certificates with exact witnessed outer master bounds. This does not yet provide general-purpose multiparametric or robust optimization software. The new examples cover shared measurement bias, redundant/switching constraints and competing continuous mechanisms.
