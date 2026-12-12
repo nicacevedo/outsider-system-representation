@@ -45,6 +45,8 @@ Optimization queries embed model-specific optimization problems, but simulations
 | [Constructive information theory](constructive-information.md) | Exact conflict-cover, adaptive acquisition and bounded-error information-radius results |
 | [Constructive representation theory](constructive-representation.md) | Exact polyhedral regret certificates, objective-domain compression and linear structural quotients |
 | [Worked benchmark](constructive-benchmark.md) | Analytical examples and verified numerical checks; [Python verification script](verify-constructive.py) |
+| [Coupled-system theory](coupled-system-theory.md) | Uncertain feasibility, exact regret LPs, convergent certificates for correlated uncertainty, nonanticipativity, structural quotients and inner–outer bounds |
+| [Coupled-device benchmark](coupled-benchmark.md) | Exact finite-world decision and response calculations, joint acquisition/architecture costs and information timing; [verification script](verify-coupled.py) |
 
 ## Non-negotiable principles
 
