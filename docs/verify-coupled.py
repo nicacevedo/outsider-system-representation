@@ -177,3 +177,46 @@ def check_native_signals():
 
 if __name__=='__main__':
     check_native_signals()
+
+
+def staged_regret(early,late):
+    """First device irrevocably set before the late observation; second after."""
+    out=F(0)
+    for V in cells(early):
+        for q in QUERIES:
+            p,c=q
+            branch={}
+            for s in V:
+                key=tuple(TESTS[t][1](s) for t in late)
+                branch.setdefault(key,[]).append(s)
+            candidates=[]
+            for u in range(5):
+                worst=F(0)
+                for vset in branch.values():
+                    rs=[max(regret((u,v),s,q) for s in vset)
+                        for v in range(5) if all(feasible((u,v),s,c) for s in vset)]
+                    if not rs:
+                        break
+                    worst=max(worst,min(rs))
+                else:
+                    candidates.append(worst)
+            out=max(out,min(candidates))
+    return out
+
+
+def check_timing():
+    for e,l in [((),()),((),('capacity',)),((),('orientation',)),
+                ((),('orientation','capacity')),
+                (('orientation',),('capacity',)),
+                (('capacity',),('orientation',)),
+                (('orientation','capacity'),())]:
+        val=staged_regret(e,l)
+        print('early',e,'late',l,'worst regret',val)
+        assert val>=evaluate(e+l,'full')[1]
+        assert val<=evaluate(e,'full')[1]
+    assert staged_regret((),())==evaluate((),'full')[1]
+    assert staged_regret(('orientation','capacity'),())==0
+
+
+if __name__=='__main__':
+    check_timing()
