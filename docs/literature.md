@@ -211,3 +211,7 @@ These are targeted follow-up topics, not claims that the corresponding literatur
 ## Third-stage extension
 
 See [gap-driven literature review](gap-driven-literature.md) and [gap-closure theory](gap-closure-theory.md) for a focused expansion on structural misspecification, falsification and breakdown frontiers, dynamic information preservation, common implementability, adaptive evidence acquisition and computable certification.
+
+## December 12 targeted audit
+
+See [research audit](research-audit.md) for rechecked records and a direct novelty correction. Javdani, Chen, Karbasi, Krause, Bagnell & Srinivasa (2014), [Near Optimal Bayesian Active Learning for Decision Making](https://proceedings.mlr.press/v33/javdani14.html), already formulate overlapping decision regions and hyperedge cutting; this is a direct antecedent to our finite conflict-based evidence design. Hoffman (1952), parametric LP and polyhedral projection are core antecedents for the behavioral quotient and uncertain-matrix repair results in [constructive theory IV](behavior-and-certificates.md). The audit is targeted, not a complete re-verification of every citation in the historical bibliography.
