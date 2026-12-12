@@ -184,3 +184,68 @@ The example uses synthetic normalized mechanisms, fixed observations, specified 
 - G4/G6: later connect action-dependent sequential information and local subsystem interfaces, preserving joint latent mechanisms and timing.
 
 The benchmark closes a concrete methodological loop from joint evidence to behavioral relevance, robust physical implementation, rigorous numerical regret and paired economic responses. It does not establish an algorithmic speedup or publication-level novelty; the closest existing set-membership, parametric LP and verified optimization literature should be compared before claims of originality.
+
+## 7. Witness exchange: from a candidate certificate to an outer minimax certificate
+
+The single-mechanism decision example has a special common action minimizing every plausible mechanism's cost on the common feasible set. The following extension removes this shortcut.
+
+### Proposition 12 (certified witness-exchange bracket)
+
+Let $A_\cap$ be a nonempty compact common feasible action polytope, and let $P$ be a compact joint mechanism–comparator graph. For a fixed linear outcome objective with slope $g_\theta$ (minimization convention), define
+
+$$
+r_*=\min_{a\in A_\cap}\max_{(\theta,b)\in P} g_\theta^\top(a-b).
+$$
+
+For any finite set $W\subseteq P$ of physically verified witness pairs, the LP
+
+$$
+L_W=\min_{a\in A_\cap,t\ge0}\{t:t\ge g_\theta^\top(a-b)\ \forall(\theta,b)\in W\}
+$$
+
+gives a lower bound on $r_*$, because the full regret is nonnegative and includes every witnessed constraint. For any independently verified common feasible action $\hat a$, a valid global upper bound $U(\hat a)$ on its regret gives
+
+$$
+L_W\le r_*\le R(\hat a)\le U(\hat a).
+$$
+
+Retaining the best upper bound and adding verified witnesses gives nested bounds (using exact master optima). Stop only when the upper–lower gap meets the declared tolerance. If a witness search cannot improve the master but the global gap is too large, refine the separation, improve the witness search, or report unresolved. A grid alone never supplies the global upper bound.
+
+For the affine uncertain-matrix class, partitioned McCormick LPs and the exact residual bounds of Section 3 yield upper certificates; exact feasible comparator vertices at chosen parameters yield witnesses. For a small rational master, exact vertex enumeration gives $L_W$ and a feasible candidate. A larger solver can use verified primal feasibility and certified lower bounds instead. This is the usual exchange/cutting-plane principle for semi-infinite optimization, not a new general algorithm. The contribution is implementing both sides of the certificate in the specific outsider-system setting. No generic finite iteration or scalability bound is established by this example.
+
+### 7.1 Competing physical mechanisms
+
+Extend condition $c=2$ of the benchmark with an unknown fixed structural alternative $k=0,1$. Both retain the same evidence-supported constraint $a_1+(1+z)a_2\le1+z$, $z\in[1/8,3/8]$ and $a\in[0,1]^2$. The alternative $k=0$ retains emissions $8-3a_1-(3+z)a_2$; $k=1$ has emissions $8-a_1-(5+z)a_2$. The resource-use feature remains $a_1+2a_2$. Neither displayed observation distinguishes the alternatives. Both outcome maps are physically nonnegative on the hard action domain. At $p=1/5$ their reward slopes are
+
+$$
+r_0(z)=(11/5,\ 2+4z/5),\qquad
+r_1(z)=(3/5,\ 18/5+4z/5).
+$$
+
+The common action domain is $a_1+(9/8)a_2\le9/8$ with the same local bounds. For $k=0$ at $z=3/8$ the preferred common action is $(1,1/9)$, whereas for $k=1$ it is $(0,1)$. Both optima are unique by strict reward-ratio inequalities. There is no action minimizing both costs over that common feasible set. Thus the earlier simultaneous-optimality shortcut does not solve this problem.
+
+### 7.2 Reproducible two-sided optimization
+
+[verify-exchange.py](verify-exchange.py) enumerates exact rational oracle vertices at 33 sample parameters for each of the two alternatives, solely to generate valid witness constraints. The upper bound is computed separately over all 16 parameter boxes and both mechanisms, with no grid-based certification. Each outer master is solved by exact rational vertex enumeration in $(a_1,a_2,t)$. The three iterations were:
+
+| Iteration | Witness rows in master | Candidate action | Lower bound | Best upper bound |
+| ---: | ---: | --- | ---: | ---: |
+| 1 | 0 | $(0,0)$ | 0 | 3.9 |
+| 2 | 1 | $(0,1)$ | 0 | 0.527272727 |
+| 3 | 2 | $(261/1496,158/187)$ | 0.500133690 | 0.500133690 |
+
+At iteration 3 the bounds coincide **exactly** as rational numbers, not merely to displayed precision. The certified result is
+
+$$
+r_*=\frac{3741}{7480},\qquad
+a^*=(261/1496,\ 158/187).
+$$
+
+The two-sided certificate demonstrates that the robust compromise does not need to coincide with either mechanism's preferred common action. The 66 sampled exact oracle computations provide legitimate lower witnesses; 96 partitioned LP dual proposals supply independently checked rational upper bounds. The program uses the previously committed rational LP bound and vertex enumeration helpers, and has an explicit unresolved exit if its sampled witness search is inadequate. It was executed successfully; its Git blob SHA-1 is 55d55269d35440f6ced14fe387c45e11981e2b57.
+
+Run:
+
+    python docs/verify-joint.py
+    python docs/verify-exchange.py
+
+This is a full outer minimax proof for one nontrivial continuous two-alternative example, not a general-purpose solver: the common feasible set and LP relaxation are coded for the reference system, exact enumeration is small-scale, and sampled separation can stall. Generalization should implement certified primal/dual bounds for the master, automatic common-feasibility constraints, adaptive uncertainty partitions, and a witness search with convergence conditions. A useful benchmark should compare direct robust formulations and established exchange/global-optimization methods; this work does not establish superiority.
