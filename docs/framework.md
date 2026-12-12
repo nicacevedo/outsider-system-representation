@@ -2,6 +2,8 @@
 
 [Back to overview](overview.md) · [Methodology](methodology.md) · [Literature](literature.md) · [Refined foundations](refined-foundations.md) · [Research agenda](research-agenda.md)
 
+**Current scope:** [canonical theory](canonical-theory.md) consolidates the umbrella definitions and explicitly distinguishes full-family availability from invalid issuance. This document retains the original derivations.
+
 **Status:** proposed research abstraction; mathematical statements below are conditional on their stated assumptions. The framework does not imply that its uncertainty sets or certificates are generally computable.
 
 ## 1. System, evidence and epistemic uncertainty
