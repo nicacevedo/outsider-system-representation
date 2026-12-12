@@ -139,3 +139,7 @@ Start with the finite and polyhedral setting; move to nonlinear/hybrid or large-
 | Independent real-system validation | Open |
 
 The benchmark, proofs beyond the elementary deductions and empirical experiments remain future research tasks; this document does not assert that they have been completed.
+
+## 8. Third-stage priorities (2026-12-11)
+
+The [gap-driven literature review](gap-driven-literature.md) and [gap-closure theory](gap-closure-theory.md) sharpen the agenda. Before claiming a new representation-selection result, specify the evidence-supported structural class and its assumption-relaxation family. First derive information-limited lower bounds and common implementability, then directional representation error and computable upper certificates. Track both the information–representation–certification frontier and the assumption-breakdown frontier. A finite/polyhedral partially known system class, informed by data-informativity results for structured systems, is the recommended initial setting. Separate structural mechanisms fixed across time from genuinely time-varying disturbances and report the effect of rectangular relaxations. Use a held-out, deliberately misspecified testbed and adaptive-data inference protocols. These are proposed next research targets; no code, general proof or empirical results have been added in this pass.
