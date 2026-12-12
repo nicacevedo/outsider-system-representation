@@ -208,3 +208,88 @@ See the [coupled benchmark](coupled-benchmark.md) for exact finite discrete acti
 The LP reduction for uncertain RHS is closely related to robust regret and multiparametric optimization. See Gál & Nedoma (1972), [Multiparametric Linear Programming](https://doi.org/10.1287/mnsc.18.7.406); Gál (1975), [Rim Multiparametric Linear Programming](https://doi.org/10.1287/mnsc.21.5.567); Averbakh & Lebedev (2005), [On the complexity of minmax regret linear programming](https://www.sciencedirect.com/science/article/pii/S0377221703005459); McCormick (1976), *Computability of global solutions to factorable nonconvex programs: Part I — Convex underestimating problems* ([bibliographic record](https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/ADA009223.xhtml)); and [An adaptive three-stage algorithm for solving adjustable min-max-regret problems](https://doi.org/10.1186/s13362-026-00192-5) (2026, particularly relevant to adaptive RHS uncertainty).
 
 The constructive certificate in Section 4 combines established mathematical tools in our setting and gives a quantitative uniform approximation error. Its novelty is unverified. Remaining high-value problems: parameter-dependent matrices without a uniform repair constant; continuous observation-dependent policies; causal intervention semantics under unknown structure; joint model/measurement design beyond finite menus; physically grounded discrepancy sets; scalable uncertainty projection and compositional certificates. No general real-system guarantee follows without maintained coverage.
+
+## 9. Proposition 8: finite nonanticipative policies under fixed structural uncertainty
+
+Let $V$ be a finite evidence-consistent set of fixed systems. At the first decision stage choose $u$ based only on the current information. An observation, which may depend on $u$, generates a nonempty successor set $V'\subseteq V$. At stage two select $v$ using the observation history, with $(u,v)\in X_s(q)$ for all systems $s$ consistent with that history. Assume finite actions and a finite set of possible observation cells (possibly overlapping if observations are bounded-error). Assume $J_s(u,v;q)$ and $v_s(q)$ are known assessment quantities; $v_s$ is the oracle optimal value under the same physical and timing constraints but with the system known at the outset. If an oracle has extra future disturbances or information, it is a different benchmark.
+
+For a fixed first-stage $u$, let $\mathcal V(u,V)$ be all nonempty consistent sets produced by realizable observations. If a history has additional consequences not encoded by $V'$ and $u$, retain the full history instead of identifying cells. Define
+
+$$
+r(u,V')=\min_{v:\,(u,v)\in\cap_{s\in V'}X_s(q)}
+\max_{s\in V'}[J_s(u,v;q)-v_s(q)].
+$$
+
+Use $+\infty$ for an empty feasible set. Then the exact finite two-stage information-limited regret is
+
+$$
+r_{\rm two}(V,q)=\min_{u\in U(V,q)}\max_{V'\in\mathcal V(u,V)}r(u,V').
+$$
+
+Here $U(V,q)$ includes all first-stage safety and admissibility restrictions and the menu of possible first-stage decisions. In particular an unsafe exploratory action is not allowed merely because it generates informative observations.
+
+**Proof:** fixing the first action and observed history, the second action is chosen independently for that history, but must be common to every system consistent with it. A finite policy can select a minimizer in each history. The worst regret over admissible system/observation pairs is the maximum of the branchwise regrets. Conversely any policy must choose some common $u$ and a feasible $v$ in each branch, and hence cannot improve the branchwise optimum. Minimizing over $u$ establishes equality. This works even when cells overlap, since an observer may choose differently after different realized observations. QED.
+
+When the same information can be provided earlier without additional cost, physical disruption or changed admissible actions, earlier revelation weakly improves the optimal robust regret (the policy can ignore the earlier information until it would have arrived). For a fixed query and identical observation maps, a late-information policy cannot outperform a policy told all that information at the outset. A policy with no late information is feasible as a constant recourse rule. Thus the three nested policy classes give the ordering
+
+$$
+r_{\rm all\ early}\leq r_{\rm staged}\leq r_{\rm early\ only}.
+$$
+
+There is no generic guarantee of strict improvement from late measurements. The [benchmark](coupled-benchmark.md) tests both strict and non-strict cases.
+
+For a finite multistage problem a scenario-tree formulation with explicit nonanticipativity constraints gives an exact reference model when all possible paths are enumerated. Do not let scenario labels determine actions unless they are observable. For uncertain but fixed mechanisms, paths must retain that mechanism rather than independently choosing a new one at each stage. The full information state may need to retain prior actions, system-dependent latent states and accumulated cost; the set of possible system labels alone generally does not suffice for additive costs or regret. Model the experiment policy and its timing as part of the representation. These principles are closely related to adjustable robust optimization and decision-dependent information discovery; see Vayanos, Georghiou & Yu, [Robust Optimization with Decision-Dependent Information Discovery](https://doi.org/10.1287/mnsc.2021.00160) (2025 online, 2026 issue), and [Designing tractable piecewise affine policies for multi-stage adjustable robust optimization](https://doi.org/10.1007/s10107-023-02053-0).
+
+## 10. A structural quotient that preserves uncertain feasibility as well as outcomes
+
+Extend Proposition 5 in the constructive representation note. Within one structural alternative write $h(\theta,c)=h_0(c)+B(c)\theta$ and $Y_\theta(a;c)=Y_0(a;c)+G(a,c)\theta$, with fixed constraint matrices $A(c)$. The relevant literal-coefficient subspace is
+
+$$
+V_Q=\operatorname{span}\left(
+\{B(c)^\top e_i\}_{c,i}
+\cup\{G(a,c)^\top e_j\}_{a,c,j}
+\right),
+$$
+
+with outcome rows taken over a common declared action domain large enough to contain all feasible actions. If future acquisition is part of the query contract, include the rows of affine observation maps as well. For affine continuously varying constraint matrices, include rows of the maps $\theta\mapsto A_\theta(c)a$ over that domain; equality of these terms preserves constraint evaluations pointwise.
+
+Take a full-row-rank matrix $T$ whose rows span $V_Q$ and store the **joint** projected uncertainty set $\mathcal R=T\Theta(I)$. Every included affine coefficient map factors through $r=T\theta$. Therefore two parameters with identical $r$ give identical feasibility inequalities and outcome maps on the declared domain; conversely every $r\in\mathcal R$ has a compatible preimage. The reduced representation preserves the joint family of feasible action–outcome relations, hence its oracle values, common feasibility, regret and paired responses. When the included observation maps are also preserved and their noise law/sets and dependence are retained, the projection commutes with evidence filtering for those observations: for a filter defined by a condition on $r$, projection of the original filtered set equals filtering the projected set. This is useful for reusing a representation across experiments.
+
+On a full-dimensional prior, $\dim V_Q$ is the minimum rank among linear encodings preserving **every included literal affine map** exactly (the nullspace argument of Proposition 5). It is only an upper bound on the minimum rank needed to preserve feasible relations or a narrower set of scientific answers: redundant constraints can be discarded, different coefficients may encode the same physical behavior, and retaining all action-domain rows can be unnecessarily demanding. Projection can also increase description complexity; an extended formulation that keeps auxiliary variables may be more efficient.
+
+This extension clarifies two different kinds of compression: discard mechanism directions that provably cannot affect any required action/response/observation, or approximate directions that do affect them and certify the induced errors. Do not confuse either with restricting feasible actions using a fixed lifting.
+
+## 11. Conditional inner–outer approximation certificate across changing feasibility
+
+A useful intermediate result for compositional and reduced models is to construct, for every plausible mechanism, inner and outer feasible sets $X^-_\theta\subseteq X_\theta\subseteq X^+_\theta$. The decision-generating inner set can require a common executable lifting, whereas the outer set is used to bound system-informed oracle costs. Suppose approximate outcome maps $\widehat Y_\theta$ are available with a uniform error $\delta_a$ at the implemented action and a uniform error $\delta_b$ on every true feasible comparator, in a specified outcome norm. For $a$ common feasible, define
+
+$$
+\widehat R^+(a,w)=\sup_{\theta,b\in X^+_\theta}
+w^\top[\widehat Y_\theta(a)-\widehat Y_\theta(b)].
+$$
+
+The true regret satisfies
+
+$$
+R(a,w)\leq\widehat R^+(a,w)+\|w\|_*(\delta_a+\delta_b).
+$$
+
+Proof: evaluate the bound at each truly feasible comparator, apply the dual-norm inequalities, then take the supremum over the larger set. This is a safe upper certificate even if the outer set includes unrealizable comparators. To bound its conservatism, additionally require every outer comparator to have a true feasible counterpart within $\rho$ and $\widehat Y_\theta$ to be uniformly $L$-Lipschitz on that paired domain. Then
+
+$$
+\widehat R^+(a,w)\leq R(a,w)+\|w\|_*(\delta_a+\delta_b+L\rho).
+$$
+
+This uses an existential comparator repair, not the implementable lifting of the chosen action. The latter must use allowed observations and remain common across plausible mechanisms. For the system-informed comparator the repair is allowed to depend on $\theta$, because the oracle benchmark knows $\theta$. This asymmetry is important: common lifting and comparator bounding solve distinct tasks.
+
+For uncertainty about feasibility, use verified residual bounds and inner constraint tightening to certify actual feasibility; where a uniform repair bound is available, translate residual violations of outer comparators into $\rho$. The same framework can allocate subsystem fidelity using the earlier small-gain bound, but only if its interface constants and constraint margins are justified. Without them, local model accuracy does not prove system-wide feasibility or response accuracy.
+
+For optimized value changes across interventions, if $|\widehat v_\theta(c_i)-v_\theta(c_i)|\leq\epsilon_i$ for the same mechanism and both conditions, the paired change error is at most $\epsilon_0+\epsilon_1$. If a structural model restricts the action set, its native value function may not satisfy either bound, even if it represents every retained action exactly; the coupled benchmark illustrates this failure. For a small increment, dividing by its size amplifies the error. Use explicit marginal-response requirements or valid regularity rather than treating this finite-change result as a derivative guarantee.
+
+## 12. Next research gates
+
+1. Derive verified joint uncertainty and uniform feasibility-repair constants for continuously uncertain coupling coefficients; explicitly test degenerate and switching regimes.
+2. Extend the finite nonanticipative reference to noisy, action-dependent observations and a joint physical/experiment state, then test compressed information states against exact small-instance policy benchmarks.
+3. Compare the literal-coefficient quotient with more economical behavior-preserving quotients that remove redundant constraints; certify approximation error including common feasibility and reoptimized responses.
+4. Develop scalable regret separation and certified lower/upper bounds for the outer problem, including solver gaps. Compare partitioned LPs against global optimization and exact small cases.
+5. Measure full resource costs, including independent scientific response modules and certificate generation, in an empirical application; the benchmark's costs are illustrative only.
