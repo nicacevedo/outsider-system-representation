@@ -216,3 +216,16 @@ The immediate order is G1/G2/G3 together on one system, with G5 semantics fixed 
 7. Compare measured resources and accepted designs, then test independent held-out data and interventions. If evidence falsifies the maintained class, restart; do not tune uncertainty just to preserve a selected model.
 
 The research claim that would constitute a strong next milestone is a reproducible theorem/algorithm showing a useful certified information-and-representation reduction for that declared coupled class, with a measured resource advantage over appropriate existing baselines and explicit failure cases. Universal outsider identification, general nonlinear/dynamic tractability, economic price inference and arbitrary-system coverage remain unresolved. The new finite results establish a tighter methodological loop, not completion of the project.
+
+## 10. Subsequent constructive extension: compositional network interfaces
+
+The ledger is extended by [Constructive theory IX](compositional-network.md):
+
+| Proposition | Established restricted result | Essential domain / remaining boundary |
+| --- | --- | --- |
+| 21 | Exact conditional-product common feasibility, max-plus regret and additive interface error certificate | Finite separable local rewards/constraints, nonnegative integer shared resources, exact regime-conditioned product class; common safety exact; outer minimax search may remain exponential. |
+| 22 | Exact sets of paired system-informed value curves by local convolution and deduplication | Same fixed mechanisms across capacity changes; preserve joint profile tuples/labels when more than one marginal query is required; profile count may be exponential. |
+
+P21 connects the evidence relation of P11/P19 to the decision and certification ideas P6/P7/P10/P12 via local physical resource interfaces; P22 extends the paired-response semantics in the earlier theory. The new [network reference](verify-network.py) compares explicit world enumeration against lossless regime factors, quantifies actual regret loss from discarding the regime, and measures a specified serialization and computation workload. At N=10, factor payload 388 vs 81,094 bytes and batched time 29.6 vs 196.1 ms are observed in one three-repetition median run; smaller instances favor the vectorized baseline. Not measured total memory/lifecycle cost. The core checks and the full eleven-script runner pass, with hashes d3588a6955e410c46a198e5cff09f51a611de490 and 3274e990993669af725d10701cfd6622b55004cf, respectively. The prior regression table remains historical.
+
+G6 has progressed from generic error principles to an exact static separable-resource interface; G7 has progressed to measured payload and regret-vector computation, not comprehensive cost. G1's synthetic factorization/offset model still needs evidence support; G2/G3 need separator discovery and nonenumerative outer optimization; G4 and continuous/multiresource network composition remain open. The next deliverable should preserve this one network family while expanding its physical and observation coupling, comparing to strong decomposition/robust knapsack methods rather than adding disconnected cases.
