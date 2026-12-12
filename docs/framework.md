@@ -1,6 +1,6 @@
 # Formal framework
 
-[Back to overview](../README.md) · [Methodology](methodology.md) · [Literature](literature.md)
+[Back to overview](overview.md) · [Methodology](methodology.md) · [Literature](literature.md) · [Refined foundations](refined-foundations.md) · [Research agenda](research-agenda.md)
 
 **Status:** proposed research abstraction; mathematical statements below are conditional on their stated assumptions. The framework does not imply that its uncertainty sets or certificates are generally computable.
 
