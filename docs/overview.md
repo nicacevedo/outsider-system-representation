@@ -42,6 +42,9 @@ Optimization queries embed model-specific optimization problems, but simulations
 | [Focused research agenda](research-agenda.md) | Ranked theoretical targets, analytic example, benchmarks and falsifiable milestones |
 | [Gap-closure theory](gap-closure-theory.md) | Assumption-indexed uncertainty, dynamic information, common policies, certification and experimental design |
 | [Gap-driven literature review](gap-driven-literature.md) | Targeted third-stage interdisciplinary review, including verified recent records and open research obligations |
+| [Constructive information theory](constructive-information.md) | Exact conflict-cover, adaptive acquisition and bounded-error information-radius results |
+| [Constructive representation theory](constructive-representation.md) | Exact polyhedral regret certificates, objective-domain compression and linear structural quotients |
+| [Worked benchmark](constructive-benchmark.md) | Analytical examples and verified numerical checks; [Python verification script](verify-constructive.py) |
 
 ## Non-negotiable principles
 
@@ -55,4 +58,4 @@ Optimization queries embed model-specific optimization problems, but simulations
 
 ## Status and scope
 
-Research concept and mathematical synthesis, not a validated software implementation or a claim of established novelty. The documents distinguish standard mathematical results from proposed methodology and open problems. No application-specific data, numerical experiments or empirical guarantees are included yet. The framework is domain-agnostic; energy and infrastructure examples are illustrative.
+Research concept and mathematical synthesis, not a validated software implementation or a claim of established novelty. The documents distinguish standard mathematical results from proposed methodology and open problems. Analytical toy benchmarks and reproducible numerical cross-checks are included; no application-specific data, validated general implementation or empirical real-system guarantees are included yet. The framework is domain-agnostic; energy and infrastructure examples are illustrative.
