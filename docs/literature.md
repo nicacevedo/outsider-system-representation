@@ -1,6 +1,6 @@
 # Annotated literature and intellectual foundations
 
-[Back to overview](../README.md) · [Formal framework](framework.md) · [Methodology](methodology.md)
+[Back to overview](overview.md) · [Formal framework](framework.md) · [Methodology](methodology.md)
 
 **Scope:** selective interdisciplinary narrative bibliography, updated December 11, 2026. Prioritized by conceptual fit, not citation count or recency. Some sources were assessed from abstracts and publisher records rather than full proofs. The annotations describe relevance and limits, not a systematic review or a proof of novelty. Books are identified by author/title/year; links point to publications or publisher records where available.
 
@@ -173,3 +173,37 @@ The following closely matched records were rechecked against publisher or procee
 Seven complementary foundations should guide the project: partial identification and statistical decision theory; information-based complexity and optimal recovery; behavioral and structure-preserving systems modeling; economic duality and optimization stability; causal abstraction and counterfactual analysis; robust decision-based model selection; and multifidelity model management.
 
 Established results do not imply that the combined master problem is new or tractable. A publishable contribution would need a precise restriction of the general setting and a new characterization, computable certificate, algorithm or well-controlled empirical result. Especially promising are query-family error bounds, robust lifting, compositional propagation of subsystem errors, and information acquisition targeted to unresolved economic or physical conclusions. Forward/backward citation analysis in the chosen application remains necessary before claiming novelty.
+
+## 11. Targeted second-pass literature: information, implementability and structural fidelity
+
+Added December 11, 2026, following a targeted search of publisher, institutional and preprint records. The following sources are especially relevant to the refinements in [refined foundations](refined-foundations.md) and [research agenda](research-agenda.md). Publication years refer to journal issue years where known, not crawl dates. These are relevance assessments, not exhaustive full-text audits.
+
+| Reference | Why it matters | Boundary / research implication |
+| --- | --- | --- |
+| Livstone, Dahleh & Farrell (1994), *A Framework for Robust Control Based Model Invalidation*, American Control Conference | Uses performance-oriented plant experiments to challenge a model set. [Author-hosted paper](https://www.mit.edu/~dahleh/pubs/livstone01.pdf) | The experiments and performance objective are specified; extend to heterogeneous query families. |
+| Claeskens & Hjort (2003), [The Focused Information Criterion](https://doi.org/10.1198/016214503000000819); (2008), *Model Selection and Model Averaging* | A model adequate for one estimand may be inadequate for another; risk under local misspecification informs selection. | Local statistical model-selection setting, not an arbitrary physical/economic uncertainty set. Useful baseline for query-dependent fidelity. |
+| Bui-Thanh, Willcox, Ghattas & van Bloemen Waanders (2007), [Goal-oriented, model-constrained optimization for reduction of large-scale systems](https://doi.org/10.1016/j.jcp.2006.10.026) | Optimizes the projection basis for relevant outputs over dynamic and parameter variations while respecting governing equations. | Known governing-model setting. Extend to multiple objective and response families plus uncertainty about the equations themselves. |
+| Rougier & Goldstein (2014), [Climate Simulators and Climate Projections](https://doi.org/10.1146/annurev-statistics-022513-115652) | Statistical treatment of tuning, simulator discrepancies, model criticism and history matching. | A best simulator input need not correspond to the true physical parameter. Evidence against a simulator must not be dismissed as noise. |
+| Williamson et al., [Identifying and removing structural biases in climate models with history matching](https://nora.nerc.ac.uk/id/eprint/509284/) | Uses history matching to investigate whether changing model parameters can correct systematic structural biases. | Relevance: distinguish parameter calibration from structural repair. History matching requires justified discrepancy and observation bounds; it does not prove coverage of every missing mechanism. |
+| Reissig, Weber & Rungger (2017), [Feedback Refinement Relations for the Synthesis of Symbolic Controllers](https://doi.org/10.1109/TAC.2016.2593947) | Conditions for transferring abstract controllers to concrete plants through implementable feedback interfaces. | Very close to robust lifting; guarantees depend on the specified plant/abstraction relation, observation and transition assumptions. |
+| Rungger & Zamani (2018), [Compositional Construction of Approximate Abstractions of Interconnected Control Systems](https://arxiv.org/abs/1507.05014) (linked preprint) | Simulation functions and small-gain conditions propagate subsystem approximation bounds. | Strong precedent for compositional fidelity; extend from behavior/controller refinement to economic response and structural uncertainty where possible. |
+| van Waarde, Eising, Trentelman & Camlibel (2020), [Data Informativity: A New Perspective on Data-Driven Analysis and Control](https://doi.org/10.1109/TAC.2020.2966717) | **Direct conceptual predecessor:** all systems unfalsified by data must share a property or admit one common controller for a specified task. | Most developed results concern particular control-system classes. Our generalization must add typed economic/physical/counterfactual queries and explicit representation costs, not simply rename informativity. |
+| van Waarde, Eising, Camlibel & Trentelman (2023), [The Informativity Approach: To Data-Driven Analysis and Control](https://doi.org/10.1109/MCS.2023.3310305) | Tutorial with noisy/noiseless examples, robust analysis, control and quadratic matrix inequalities. | Priority reading for constructing tractable evidence sets and common-policy certificates. |
+| Vayanos, Georghiou & Yu (online 2025; issue 2026), [Robust Optimization with Decision-Dependent Information Discovery](https://doi.org/10.1287/mnsc.2021.00160) | Jointly determines which uncertain quantities to observe and which subsequent decisions to take. | Particularly relevant to acquisition as a decision. Revelation of uncertain quantities is not automatically identification of unknown structural mechanisms. |
+| Ghirri, Marinacci, Berger & Tavoni (2026), [Decision-making under model misspecification: an application to climate policy](https://doi.org/10.1007/s10203-026-00579-4) | Application separating risk, model ambiguity and model misspecification in climate-policy trade-offs. | Relevant example of acknowledging uncertainty beyond a set of preferred models. It does not establish universal physical fidelity. |
+
+### Updated reading priority
+
+Read van Waarde et al. (2020, 2023) alongside Manski and optimal recovery before designing the uncertainty model; Reissig et al. (2017) before claiming implementable abstraction; Bui-Thanh et al. (2007) and Rungger & Zamani (2018) before claiming novel fidelity allocation or reduction; Claeskens & Hjort (2003) alongside den Boer & Sierag (2021) before proposing task-dependent model selection; and Vayanos et al. (2025/2026) before claiming novelty in joint acquisition and decision-making.
+
+The important distinction exposed by this literature is between the information sufficient for a target task, the ability of a constrained representation to retain that information, and the ability of an executable algorithm to use it. Existing results substantially overlap this proposed framework. A defensible contribution requires a precise new characterization or guarantee for a specified system/query class rather than broader terminology.
+
+### Further targeted search directions
+
+- Le Cam two-point minimax lower bounds and experiment comparison: finite-sample limitations even without exact observational equivalence.
+- Goal-oriented adaptive reduction and derivative-aware surrogates: certified response fidelity and parameter-domain coverage.
+- Alternating simulation, feedback refinement and output-feedback abstractions: common executable implementations under partial observations.
+- Robust model invalidation, history matching and discrepancy extrapolation: evidence-supported structural alternatives.
+- Multistage decision-dependent information discovery: the complexity and value of adaptive acquisition.
+
+These are targeted follow-up topics, not claims that the corresponding literatures are exhausted.
