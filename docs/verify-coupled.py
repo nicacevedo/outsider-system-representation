@@ -142,3 +142,38 @@ if __name__=='__main__':
     main()
     check_joint_designs()
     check_mccormick()
+
+
+def restricted_value(s,q,m):
+    p,c=q
+    return min(cost(a,s,p) for a in ACTIONS if feasible(a,s,c)
+               and (m=='full' or (m=='balanced' and a[0]==a[1])
+                    or (m=='first_only' and a[1]==0)))
+
+
+def check_native_signals():
+    # Restricted models predict their OWN capacity benefit, not the full system's.
+    for m in ('balanced','first_only'):
+        errors=[]
+        for s in WORLDS:
+            for p in WEIGHTS:
+                modeled=restricted_value(s,(p,0),m)-restricted_value(s,(p,1),m)
+                actual=VALUES[s,(p,0)]-VALUES[s,(p,1)]
+                assert modeled==0
+                errors.append(abs(modeled-actual))
+        assert max(errors)==F(3,5)
+        print(m,'native max economic response error even with exact knowledge:',max(errors))
+    # Native reduced models cannot support both probes with a common lifting.
+    # Charge a separate full-query evaluation module when using reduced decoders.
+    arch_cost={'full':2,'balanced':1,'first_only':1}
+    for external_cost in (0,1,2):
+        ranked=[]
+        for t,m,v in all_designs():
+            if v[1]<=F(41,10) and v[2]<=2 and v[3]<=F(1,10):
+                ranked.append((v[0]+arch_cost[m]+(external_cost if m!='full' else 0),t,m))
+        best=min(v[0] for v in ranked)
+        print('external response module cost',external_cost,'best designs', [v for v in ranked if v[0]==best])
+
+
+if __name__=='__main__':
+    check_native_signals()
