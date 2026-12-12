@@ -40,6 +40,8 @@ Optimization queries embed model-specific optimization problems, but simulations
 | [Annotated literature](literature.md) | Selected foundational and modern research, relevance, limitations and research positioning |
 | [Refined foundations](refined-foundations.md) | Evidence informativity, information compression, common implementation, query-family bounds and procedural design |
 | [Focused research agenda](research-agenda.md) | Ranked theoretical targets, analytic example, benchmarks and falsifiable milestones |
+| [Gap-closure theory](gap-closure-theory.md) | Assumption-indexed uncertainty, dynamic information, common policies, certification and experimental design |
+| [Gap-driven literature review](gap-driven-literature.md) | Targeted third-stage interdisciplinary review, including verified recent records and open research obligations |
 
 ## Non-negotiable principles
 
