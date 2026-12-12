@@ -186,3 +186,71 @@ The polyhedral theory is a defensible first step, not a solution for arbitrary p
 - Royset (2020), [Stability and Error Analysis for Optimization and Generalized Equations](https://doi.org/10.1137/19M1251424): approximation and stability in more general settings.
 
 These results significantly overlap established minimax regret and parametric optimization. The research target is the combined, evidence-limited, physical–economic representation problem, including independently evaluated response and implementation certificates. An application-specific novelty assessment remains necessary.
+
+## 9. Exact structural quotient: which unknown physical coordinates must be retained?
+
+The policy-library construction alone does not meet the original requirement for a reusable physical–economic representation. The following restricted result addresses structural compression directly.
+
+For one structural alternative, let $\theta\in\Theta_0\subset\mathbb R^p$ and suppose every relevant retained physical feature, for every admissible action, condition and intervention, is affine in $\theta$:
+
+$$
+Y_\theta(a;c)=Y_0(a;c)+G(a,c)\theta.
+$$
+
+Assume the admissible action sets and observation/implementation semantics are independent of $\theta$ in this class, or that every other parameter-dependent quantity required by the query contract is included in the rows of $G$ (this can require separate treatment for feasibility and observation laws). Let
+
+$$
+V=\operatorname{span}\{G(a,c)^\top e_j:\ (a,c)\text{ in the declared domain},\ j\text{ retained coordinate}\}.
+$$
+
+Choose a full row rank matrix $B$ whose rows span $V$. Write $r=B\theta$. Since every row of $G(a,c)$ belongs to the row span of $B$, there exists $\widetilde G(a,c)$ with $G(a,c)=\widetilde G(a,c)B$. Consequently,
+
+$$
+Y_\theta(a;c)=Y_0(a;c)+\widetilde G(a,c)r.
+$$
+
+### Proposition 5 (exact query-relative linear structural quotient)
+
+Under the assumptions, for a fixed evidence-consistent set $\Theta(I)$, the joint projected uncertainty set
+
+$$
+R(I)=B\Theta(I)=\{B\theta:\theta\in\Theta(I)\}
+$$
+
+and the reduced maps above preserve all action-indexed retained outcomes jointly over the declared domain. In particular they preserve oracle objective values, regret for common actions, paired fixed-action counterfactual effects, and identified sets for queries determined solely by these outcome maps and the retained action/observation semantics. For optimized responses preserve the same optimizer correspondence or tie-break. They do not automatically preserve mechanism queries outside the declared rows, unretained latent variables, or the informativeness of future experiments.
+
+**Proof.** Every $\theta$ maps to an $r$ giving identical retained outputs for all actions and conditions. Conversely every $r\in R(I)$ has at least one preimage in $\Theta(I)$, giving the same entire retained response operator. Thus the joint set of possible response operators is identical, not just the marginal ranges. Derived queries depending only on those operators and the common semantics are preserved. QED.
+
+If $\Theta_0$ has nonempty interior, any linear encoding $B'\theta$ that preserves every retained feature for every admissible $\theta$ must satisfy $V\subseteq\operatorname{rowspan}(B')$. Otherwise there is a direction in $\ker B'$ that changes some retained feature, and two sufficiently close interior parameters have identical encodings but different responses. Therefore $\operatorname{rank}B'\geq\dim V$. The constructed $B$ achieves this minimum **among linear encodings of the mechanism coordinates for exact outcome-map preservation**. This is not a lower bound on general nonlinear representation size, bit complexity, model runtime, or the dimension required for only a narrower family of optimal-value queries. For lower-dimensional prior sets work on their affine hull.
+
+In the bilinear feature class $Y_\theta(a;c)=F_{\theta,c}a+d_{\theta,c}$, for finite conditions and polytopal action sets, the row span can be computed using the action vertices or any affine spanning set of each action polytope: $G(a,c)$ is affine in $a$. Nonlinear and continuously indexed interventions may require other span or approximation methods.
+
+### What the outsider actually stores
+
+The observer does not know the true $r=B\theta^\dagger$. The representation stores a **joint projected feasible set** $R(I)$ (or a sound approximation) and the maps $\widetilde G$. Merely storing marginal intervals for the entries of $r$ may introduce impossible combinations and distort economic trade-offs and paired counterfactuals. Projection of a polytope may also be expensive to compute or represent; retaining an extended formulation can be cheaper. Count this cost in the outer problem.
+
+For a mechanism family $k\in K$ construct its own quotient $B_k$ if useful and retain the structural labels and joint maps. Do not merge two alternative structures merely because their projected parameter sets have the same coordinates.
+
+### Information requirement versus representation requirement
+
+If noiseless observations are $y=H\theta$, exact identification of the entire relevant quotient over a full-dimensional prior is equivalent to
+
+$$
+V\subseteq\operatorname{rowspan}(H).
+$$
+
+This follows by applying the linear-target condition in the [constructive information note](constructive-information.md) to each row of $B$. Thus three different ranks have distinct meanings: $p$ is the number of candidate mechanism parameters; $\dim V$ is the minimum linear coordinate dimension for the declared response maps; and $\operatorname{rank}H$ describes the measurement operator, which may not observe the relevant directions even if its rank is large. Rank equality alone does not establish informativity.
+
+For noisy measurements, use prospective information-width LPs for relevant linear queries; a bounded quotient uncertainty set may support good decisions without point-identifying the quotient. If future measurement design is part of the query family, add relevant experiment prediction/observation maps to the retained span or explicitly retain an evidence-update mechanism. A projection sufficient for current scientific questions need not be sufficient for future learning.
+
+### Approximate structural quotient
+
+For a proposed linear projection $P$ with rows spanning a subspace of $V$, take a known center $\theta_0$ and reconstruct $\widehat\theta=\theta_0+P^\dagger P(\theta-\theta_0)$ using the Moore–Penrose inverse. A sufficient uniform physical feature error bound, in matched norms, is
+
+$$
+\sup_{\theta\in\Theta(I),a,c}\|G(a,c)(I-P^\dagger P)(\theta-\theta_0)\|.
+$$
+
+For polyhedral $\Theta(I)$ and action domains, finite $c$, and a fixed $P$, a polyhedral norm (e.g. scaled infinity norm) admits exact vertex maximization because the residual is affine separately in $\theta$ and $a$. This gives a computable approximation test for candidate projections. The reconstructed parameter need not be physically admissible; enforce structural feasibility separately or use a joint projected set and an admissible decoder. The outer selection of $P$, approximate equations, computation and certificate is generally nonconvex.
+
+This result is a linear-algebraic specialization of behavioral equivalence, query-induced sufficiency and system reduction, not a claim of a novel rank theorem. It is valuable because it provides a direct, exact model-construction operation—not merely a decision selector—and makes the interaction of the evidence and objective/intervention families explicit.
