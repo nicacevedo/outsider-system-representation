@@ -1,0 +1,148 @@
+# Research audit, validation record and dependency-based roadmap
+
+[Canonical theory](canonical-theory.md) · [New constructive extensions](behavior-and-certificates.md) · [Independent verification](verify-audit.py) · [Overview](overview.md)
+
+**Audit date:** 2026-12-12. This is an internal technical review, not external peer review, a systematic bibliographic audit, or empirical validation. The prior documents are retained as development records. Use the canonical theory for current definitions and quantifier order.
+
+## 1. Reproducibility and validation
+
+Both existing verification scripts were retrieved from GitHub, copied locally, checked against their exact Git blob hashes, and executed successfully. Direct git clone was unavailable because the execution environment could not resolve github.com. The hash comparison establishes byte-for-byte equality of the scripts, not a full repository checkout.
+
+| Script | Git blob SHA-1 | Result |
+| --- | --- | --- |
+| [verify-constructive.py](verify-constructive.py) | f46544dd6176a4c96c9ea894d39d65506e2b3e63 | All assertions passed |
+| [verify-coupled.py](verify-coupled.py) | d94169d3bf49971189ffaf6469d79371d340d045 | All assertions passed |
+| [verify-audit.py](verify-audit.py) | b03d69e11e5b6cd1e3d73bdc33f13ed925414f1f | Independent implementation; all assertions passed and committed blob matches executed file |
+
+Environment: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, HiGHS via SciPy. The coupled script requires only Python standard library. Reproduce with:
+
+    python -m pip install numpy==2.3.5 scipy==1.17.0
+    python docs/verify-constructive.py
+    python docs/verify-coupled.py
+    python docs/verify-audit.py
+
+Do not use Python's -O flag, which removes assertions. The original scripts and independently written audit agree on the following main results.
+
+| Existing result | Reproduced result / qualification |
+| --- | --- |
+| Scalar minimax regret | 84 LP comparisons; action 7/15, regret 14/75 at the specified weight |
+| Constant-action objective cell | Action 11/24; regret 143/600 |
+| Five experiment grids | 0.19800000, 0.07999982, 0.05333333, 0.05000000, 0.03999984 |
+| Exact analytical acquisition thresholds | 0.8 for the decision contract, 1 for the additional physical-response contract; grid is only a check |
+| Finite conflict example | Decision-informative cost 1; full-identification cost 3 |
+| Coupled benchmark | All 24 experiment/architecture designs; all 12 main regret entries; physical radii and economic-gain radii; redundant aggregate test |
+| Joint design costs | 2, 4, 5 for the loose/tight/exact contracts under specified accounting; response-evaluator break-even cost 1 |
+| Native economic signal error | 3/5 for balanced and first-only architectures |
+| Information timing | Seven worst regrets: 22/5, 18/5, 22/5, 18/5, 6/5, 18/5, 0 |
+| Omitted-world stress | 12 infeasible cases out of 120; expanded-class robust regret 33/5; all redesigned actions feasible |
+| Correlated cost/RHS McCormick bounds | 1/2, 1/3, 3/10, 5/18, 9/34, 17/66 |
+| New independent conflict test | 21,952 deterministic instances: all 7^3 nonempty acceptable-answer assignments and 8^2 binary test patterns, checked exhaustively |
+| New uncertain-matrix LP relaxation | Six partition sizes; computed upper envelopes converge toward analytical optimum (3-2 sqrt(2))/2; theoretical gap checked numerically |
+
+Exact fractions establish arithmetic values in finite benchmarks; floating LP and grid tests are diagnostics, not independently verified global numerical certificates. The 21,952 conflict tests cover only the specified finite combinatorial class, not correlated observation errors or infinite query families. The new behavioral quotient is proved in the companion note and illustrated analytically; it is not yet implemented as a general active-region enumeration algorithm. None of the above is real-system validation.
+
+## 2. Audit of the mathematical claims
+
+| Result | Assessment | Necessary qualifications |
+| --- | --- | --- |
+| General master formulation | Coherent as a design specification, not a solved optimization problem | Maintain a nonempty uncertainty set, explicit query contract, full-evidence evaluator, simultaneous coverage and actual availability |
+| Information radius / two-point lower bounds | Valid metric and finite-sample arguments | Target space, permissible answer class and data-law assumptions matter; half-diameter is not generally attainable |
+| Hausdorff / support-function / IPM bounds | Valid in stated compactness, convexity or integrability conditions | Convex hull is not physical feasibility; common feasible implementation must be proved; risk measures need own regularity |
+| Economic sensitivity bounds | Valid for smooth regular setting and explicit finite changes | Marginal signals are not inferred from small value error alone; dual multipliers not automatically market prices |
+| Prop. 1 conflict cover | Valid under finite worlds and product observation sets | Direct prior work: decision region determination / hyperedge cutting; correlated errors require joint observation sets |
+| Prop. 2 bounded-error information width | Valid for compact prior, additive box error | Same observation must be possible for both worlds; distinguish fixed-data from prospective radius |
+| Prop. 3 vertex reduction | Valid for fixed comparator set within each continuous parameter class | Fails for correlated uncertain cost and feasible sets; existing counterexample retained |
+| Prop. 4 objective-cell bound | Valid using a common Lipschitz constant and fixed common action domain | Architecture of one action per cell; dimensionality and measured computational cost remain open |
+| Prop. 5 literal-affine quotient | Valid minimum rank among linear encodings of included coefficient maps | Not generally minimum behavioral rank, storage or runtime; must preserve joint projected uncertainty and observation semantics |
+| Prop. 6 uncertain-RHS LP | Valid for fixed outcome slopes; joint comparator polytope | Correlated cost and capacity require relaxation/global separation |
+| Prop. 7 McCormick upper gap | Valid with exact comparator linear constraints | For uncertain matrices, relaxed comparator may be infeasible; new repair and compactness results distinguish quantitative/qualitative convergence |
+| Prop. 8 nonanticipative finite recursion | Valid under finite observable cells, explicit histories and safety | Same mechanism persists; observation history may carry additional latent-state/cost information |
+| Inner–outer certificates | Valid under stated common feasibility, error envelopes and comparator repair | Mechanism-specific comparator repair is not common executable lifting |
+| Small-gain module bound | Valid conditional on nonnegative matrix, spectral radius <1 and actual error inequalities | No universal propagation constants; coupling and near-instability may defeat assumptions |
+| Prop. 9 behavior quotient (new) | Proof supplied for fixed constraint normals, compact nonempty feasible polytopes, full-dimensional convex parameter prior | Minimum rank for feasible behavior; outcome-map extension requires common full-dimensional feasible action domain; nonlinear cases open |
+| Prop. 10 uncertain-matrix certificate (new) | Proof supplied using explicit uniform strict feasibility margin; numerical example checked | No general polynomial complexity; floating-point solver certificate is not exact; uniform rate absent without justified margin |
+
+No principal numerical table required correction. That does not establish every theorem for every possible interpretation, and the review is not formal machine-checked proof verification. Important scope revisions: fix the meaning of prospective abstention, make the distinction between false issuance and conditional invalidity explicit, separate coverage failure from the finite error decomposition, distinguish literal from behavioral minimality, and distinguish convergence of a relaxed regret graph from same-mechanism feasibility repair.
+
+## 3. Novelty and literature audit
+
+The following sources were specifically rechecked against proceedings/publisher or institutional records. They are high-priority antecedents, not an exhaustive citation-by-citation check of the repository's broad bibliography.
+
+| Literature | Relevance to the audited theory |
+| --- | --- |
+| Javdani, Chen, Karbasi, Krause, Bagnell & Srinivasa (2014), [Near Optimal Bayesian Active Learning for Decision Making](https://proceedings.mlr.press/v33/javdani14.html) | **Closest direct predecessor of conflict cover.** Decision region for answer z is {s:z acceptable in s}; informativity iff compatible worlds fit in one such region. Hyperedge cutting already formalizes overlapping regions and active information acquisition. Our exact finite bounded-error cover is a restricted specialization, not a claim of conceptual novelty. |
+| van Waarde et al. (2020, 2023), [Data Informativity](https://doi.org/10.1109/TAC.2020.2966717), [tutorial](https://doi.org/10.1109/MCS.2023.3310305) | Common control/analysis tasks with partially identified systems. Compare any proposed necessary/sufficient evidence criterion against these results. |
+| den Boer & Sierag (2021), [Decision-based model selection](https://doi.org/10.1016/j.ejor.2020.08.025); Besbes, Phillips & Zeevi (2010 issue), [Testing the Validity of a Demand Model](https://doi.org/10.1287/msom.1090.0264) | Decision adequacy rather than statistical fit, but our scientific query family extends beyond one decision loss. |
+| Masten & Poirier (2020, 2021), [breakdown frontiers](https://doi.org/10.3982/QE1288), [falsification adaptive sets](https://doi.org/10.3982/ECTA17969) | Assumption sensitivity and minimally nonfalsified classes; not guaranteed real-system coverage. |
+| Andrews & Kwon (2024 issue), [misspecified moment inequalities](https://doi.org/10.1093/restud/rdad033); [correction](https://doi.org/10.1093/restud/rdad056) | Spurious precision and low power against misspecification. |
+| Bonhomme & Weidner (2022), [Minimizing sensitivity to model misspecification](https://doi.org/10.3982/QE1930) | Local minimax robustness around reference models. |
+| Cerreia-Vioglio, Hansen, Maccheroni & Marinacci (2026 issue, online June 17, 2025), [Making Decisions Under Model Misspecification](https://doi.org/10.1093/restud/rdaf046) | Distinguishes ambiguity among structured models from uncertainty due to their approximate nature. |
+| Royset (2020), [Stability and Error Analysis for Optimization and Generalized Equations](https://doi.org/10.1137/19M1251424); Qian et al. (2017), [Certified Trust Region Reduced Basis](https://doi.org/10.1137/16M1081981) | Stability and quantitative model-relative optimization certificates. |
+| Hoffman (1952), [On Approximate Solutions of Systems of Linear Inequalities](https://doi.org/10.6028/jres.049.024); [Computable Error Bounds for Convex Inequality Systems](https://doi.org/10.1137/S1052623495284832) | Error bounds and Slater-type regularity are established; the new repair lemma is elementary, and the proposed contribution is integration with coupled uncertain-system regret. |
+| [On Polyhedral Projection and Parametric Programming](https://doi.org/10.1007/s10957-008-9384-4); [projection and vector LP](https://doi.org/10.1007/s00186-016-0554-0) | Direct computational foundations for support-function and behavior-preserving compression. |
+| Blackwell (1953), [Equivalent Comparisons of Experiments](https://doi.org/10.1214/aoms/1177729032); Le Cam deficiency; [modern channel-ordering review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11764511/) | Compare information structures across bounded loss families. Approximate statistical equivalence does not imply deterministic hard feasibility; use as foundation for future stochastic compression. |
+
+Do not infer novelty from the breadth of the canonical formulation. Existing detailed bibliographies remain selective reading lists; several recent entries are preprints or abstract-level assessments, and all unverified metadata and theorem claims must be checked before publication.
+
+## 4. Research dependency graph
+
+The project should have one canonical problem, a sequence of increasingly demanding constructive classes, and an auditable set of validation obligations. The following graph is a logical dependency map, not a claim that every node must be solved before any experiment can be run.
+
+    System semantics + query contract + cost/workload
+       |
+       +--> Evidence and uncertainty (coverage, falsification, assumptions)
+       |       |
+       |       +--> Identified response sets / common-answer conflicts
+       |       |       |
+       |       |       +--> Information-limited floors and acquisition
+       |       |
+       |       +--> Joint structural family / observation and policy interface
+       |               |
+       |               +--> Exact behavior-preserving quotient
+       |               +--> Approximate structural and compositional bounds
+       |                               |
+       +--> Common feasibility / oracle benchmarks
+                       |
+                       +--> Robust regret and economic/counterfactual response
+                                       |
+                                       +--> Verified upper/lower certificates
+                                                       |
+                    Resource and availability requirements
+                                       |
+                            Joint design / Pareto frontier
+                                       |
+               Independent evidence, stress tests and empirical assessment
+
+Critical cross-links: an experiment must preserve future observation semantics; the quotient must preserve physical opportunities and joint intervention dependence; common decisions must respect timing; economic signals require value/response stability, not just fit; certificate cost belongs in the resource objective; independent evidence may falsify the maintained class and restart the process.
+
+## 5. Highest-value research gates
+
+The following sequence is ranked by logical dependency, tractability and potential value, not presumed publication novelty.
+
+| Gate | Concrete research question | Deliverable / stopping test |
+| --- | --- | --- |
+| G0: canonical specification and regression | Are claims, loss definitions, evidence scopes, benchmark results and code consistent? | Current canonical document, audit log, exact regression values and independent checks. Keep existing examples as regression tests. |
+| G1: noisy joint evidence | Can heterogeneous constraints and observations support the whole required query family with defensible error assumptions? | A bounded-error polyhedral or finite-union evidence generator with correlated/shared measurement errors, nonemptiness/falsification tests, assumption frontiers, and independent withheld-world evaluation. Do not choose discrepancy radii to favor the selected model. |
+| G2: behavioral quotient | Which uncertain mechanisms can be eliminated without changing physical capabilities, economic responses and future observation maps? | Implement Proposition 9 by active-region LP/dual enumeration; compare with literal-coefficient rank and projection cost. Include redundant and switching constraints, intervention-expanded rank, and degenerate action domains. |
+| G3: certified robust decisions | Can exact or computably tight regret bounds be obtained with uncertain coupling matrices? | Implement Proposition 10 in a generic partitioned relaxation and separation solver, with independent primal/dual or interval checks, actual solver gaps, compactness-only degeneracy tests, and comparison to exact small global references. |
+| G4: dynamic representation | Which history compression preserves implementable actions and information value? | Exact finite multistage baseline with noisy action-dependent observations and a persistent unknown mechanism; compare compressed policies and belief/consistent-set representations. Test information timing and shared uncertainty. |
+| G5: economic/causal response | When does an approximation preserve quantities, values, scarcity, finite interventions and regime changes? | Separate native prediction, oracle responses and implemented-policy consequences; active-region and interval bounds; explicit policy vs valuation interventions; conditional sensitivity or set-valued results at nondifferentiability. |
+| G6: compositional fidelity | Can local module approximations imply global feasibility, regret and response bounds? | Derive interface residual and propagation constants for a chosen network class; compare to direct full-system verification. Test near degeneracy and changes of active constraints. |
+| G7: joint resource design | Does integrated evidence/representation selection beat strong baselines on actual resources? | Optimize with measured construction, storage, query and certification costs. Compare full robust solver, fixed structural model, decision-focused method, goal-oriented reduction and acquisition-only baseline. Report Pareto frontier and uncertainty. |
+| G8: empirical credibility | Are the conditional assumptions defensible in a real system? | Independent physical measurements and held-out interventions, measured resource costs, documented calibration/discrepancy, and credible risk/availability guarantees. |
+
+G1–G3 are the immediate priorities, with G5 query semantics built in from the start. G4 and G6 require independent arguments beyond the existing static and small-gain examples. G7–G8 are indispensable for a practical contribution. The strongest potential thesis is an exact or quantitatively certified characterization of **behavior-preserving representation and evidence requirements for a declared family of constrained physical–economic capabilities**, not a generic new name for robust model selection.
+
+## 6. Proposed next reference system and experimental protocol
+
+Use a small network of continuously operated devices with uncertain shared conversion and coupling coefficients, rather than another purely deterministic finite toy. Let $\theta$ be fixed across an experiment, with a finite set of structural alternatives and bounded parameters. Known hard balances belong in an affine hard action domain. Define uncertain inequalities with affine-in-$\theta$ matrices, and physically interpretable outcome features. Use normalized linear objective weights initially; add a finite family of capacity and mechanism interventions with explicitly shared uncertain parameters.
+
+Construct observations $y_e=H_e\theta+\nu_e$ where the error vector belongs to a specified joint polytope (including shared bias and instrument-specific errors). Evaluate all feasible observation cells/regions where exact; otherwise use verified upper and lower bounds. Include a deliberately omitted mechanism and a separate falsification test. Do not label a synthetic stress family an empirically justified uncertainty set.
+
+Compare full feasible behavior, literal affine quotient, behavior-preserving quotient, one aggregated decoder, and a direct robust optimizer. Where uniform strict feasibility holds, use the explicit repair bound; include a changing-rank case where no uniform bound holds. The benchmark should report: identified response widths, common regret floor, architecture loss, numerical shortfall, certificate gap, native and package-level response errors, abstention, and actual resource costs. Keep the evaluator independent and count its role/cost when it delivers an answer.
+
+A successful next stage should provide at least one genuinely nontrivial new characterization or algorithmic advantage over the closest existing methods and a reproducible comparison. It must not promise arbitrary-system identification, general nonlinear certification, or real-world validity without evidence.
+
+## 7. Remaining gaps
+
+The project still lacks a real-system uncertainty construction, validated observation error laws, full dynamic/causal identification, a general implementation of the behavioral quotient or partitioned robust solver, compositional guarantees derived for realistic coupled equipment, measured lifecycle cost, independent external validation and a systematic novelty assessment. These are research obligations, not omissions that can be removed by restating the master problem. The audit closes several formalization and reproducibility gaps while preserving these explicit limitations.
