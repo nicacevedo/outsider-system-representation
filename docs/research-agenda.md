@@ -1,0 +1,141 @@
+# Focused research agenda
+
+[Overview](overview.md) · [Formal framework](framework.md) · [Refined foundations](refined-foundations.md) · [Methodology](methodology.md) · [Literature](literature.md)
+
+**Purpose:** narrow the general framework into falsifiable theoretical and computational contributions. Rankings are research judgments, not evidence of novelty. Prioritize work that exposes the outsider's epistemic limitation, rather than treating a detailed simulator as truth.
+
+## 1. Research questions and prioritization
+
+| Priority | Question | Closest existing work | Distinctive target |
+| --- | --- | --- | --- |
+| A1 | What queries are answerable from available evidence? | Data informativity, partial identification, optimal recovery | Joint physical/economic/optimization query contract with evidence-limited accuracy and common implementability |
+| A2 | What representation preserves answers under changing objectives and conditions? | Economic duality, parametric reduction, approximation metrics, value equivalence | Certified directional opportunity approximation plus executable lifting across plausible systems |
+| A3 | Which mechanisms must be retained for economic signals and interventions? | Focused information criterion, structural econometrics, causal abstraction, optimization sensitivity | Joint assessment of levels, finite changes, local signals and mechanism changes under imperfect knowledge |
+| B1 | How should fidelity be allocated among interconnected modules? | Compositional abstraction, small-gain and goal-oriented reduction | Evidence-dependent error propagation and cost allocation across physical/economic interfaces |
+| B2 | What evidence should be acquired next? | Application-oriented identification, experimental design, decision-dependent information discovery | Query-specific information value, distinguishing uncertainty reduction from increased representational complexity |
+| B3 | How can the outer problem be solved at scale? | Robust optimization, multifidelity management, adaptive refinement | Computable certificates and query-adaptive models under a consistent backbone |
+
+Start with A1–A2 in a narrow tractable class. Add A3 early enough that the research does not collapse into single-objective model selection. B1–B3 become meaningful when the first query contracts and uncertainty sets are defined. A generic minimax statement, literature synthesis, or adding a learned surrogate to a bilevel problem is not by itself a theoretical contribution.
+
+## 2. First mathematical setting: finite structural library and common decisions
+
+Let the evidence-supported alternatives be $S_1,\ldots,S_N$, and let a finite library of representations be $M_1,\ldots,M_M$. For each query $q$, generate candidates $a_{m,q}$ with executable lifting, and evaluate each in all alternatives using common semantics. For a fixed finite query set define
+
+$$
+e_{m,q,k}=\max_{s=1,\ldots,N}\ell_{q,k}(a_{m,q},S_s).
+$$
+
+A finite-candidate selector can choose the least-cost $m$ satisfying $e_{m,q,k}\leq\epsilon_{q,k}$ for all required criteria. This is an exact enumeration baseline relative to the enumerated sets, not a guarantee over unmodeled systems or untested queries.
+
+Compare it to a direct robust oracle **over the allowed information and common action space**:
+
+$$
+r_{\rm act}(q)=
+\inf_{a\in\cap_s X_{S_s}(q)}
+\max_s[J_{S_s}(a;q)-v_{S_s}(q)].
+$$
+
+For sequential decisions replace intersection of static actions by shared implementable policies. If the feasible intersection is empty, return infeasibility for strict common feasibility, not a nominal action. The oracle shows whether a high-regret representation is poor or the available evidence makes small regret impossible. It also prevents overclaiming a benefit from only optimizing one model's decisions.
+
+A finite library may make (P) straightforward; the scientific work is establishing the library's coverage and exploiting structure to obtain stronger guarantees.
+
+## 3. Exact diagnostic example: an unidentified physical response
+
+Consider a normalized one-period device with decision $a\in[0,1]$. The observer knows the baseline response $y(0)=0$ but does not know the sign of the response to intervention $a$. Two plausible systems have $y_s(a)=sa$, $s\in\{-1,+1\}$. The observation is identical in both; other physical restrictions are assumed compatible with signed deviation $y$ (not a nonnegative production variable).
+
+For query $y(1)$ the identified set is $\{-1,+1\}$ and its bounding interval is $[-1,1]$. Every point estimate has worst absolute error at least 1; zero attains it but is not the response of either system. The direction is unidentified.
+
+For minimization of $f_w(y)=wy$, $w\in[-1,1]$, the oracle values are
+
+$$
+v_s(w)=\min(0,ws).
+$$
+
+For $w\neq0$, the two systems prefer opposite boundary actions. Regrets of action $a$ are $|w|a$ and $|w|(1-a)$ in some order, hence
+
+$$
+r_{\rm act}(w)=|w|/2,\qquad a^\star=1/2.
+$$
+
+A cheap constant model $y_m(a)=0$ gets the baseline right but leaves all actions nominally optimal. Its tie-break can attain the robust floor or yield worst regret $|w|$. A detailed nominal model choosing either sign is not uniformly superior. No refinement of those models makes the sign known.
+
+A measurement at $a=1$ with bounded error $|\nu|\leq b<1$ distinguishes the signs if the assumptions hold. An extra measurement at $a=0$ does not. With Gaussian noise, the signs cannot be perfectly identified from a finite sample, and confidence or risk must replace certainty. This example isolates the distinction between observational accuracy, value error, action regret, marginal direction, and value of intervention evidence.
+
+This is a mathematical toy example, not a simulation result or real device model.
+
+## 4. A substantive benchmark: coupled physical–economic system
+
+Use a synthetic system with hidden heterogeneous conversion and flexibility, a small network and multiple periods. Begin with a linear/polyhedral variant for exact or certified evaluation; then introduce discrete modes, nonlinear efficiencies and endogenous responses.
+
+Suggested components:
+
+- Inputs $u_{j,t}$, useful outputs $y_{j,t}$, and conversion maps $y_{j,t}=F_j(u_{j,t},z_{j,t};\theta_j)$.
+- Storage or inventory $z_{j,t+1}$ with balance, capacity and loss terms.
+- Shared flows, resource bounds, and demand or service requirements.
+- Observable signals with controlled noise and an explicit observation mask.
+- Physical mechanism alternatives (e.g., constant vs state-dependent efficiency, ramp limits, or hidden temporal coupling).
+- Optional market module with an explicitly stated behavioral or clearing rule.
+
+Retain a vector of physical outcomes (resource consumption, useful outputs, unmet demand, emissions, wear, investment, etc.) and value them using a bounded family of weights. Keep a distinction between analyst objectives and actual price-mediated behavior. Define the allowed interventions, including a resource-capacity change and a change in one physical mechanism.
+
+### Experimental design
+
+| Axis | Controlled variation |
+| --- | --- |
+| Evidence | Number and design of observations/interventions, noise, missing variables |
+| Structural knowledge | Alternative mechanisms, known invariants, model discrepancy |
+| Representation | Fidelity choices by module, resolution, coupling and uncertainty model |
+| Objectives | Held-out directions/weights, nonlinear cost family, risk criteria |
+| Conditions | Held-out load, capacity, prices, disruptions and combinations |
+| Implementation | Information and recourse actually available to the action rule |
+
+Maintain separate roles for the hidden generator (scoring only), a detailed but imperfect simulator, the plausible system set, and the selectable decision model. Run both coverage-success and intentional coverage-failure settings. Under intentional misspecification, assess whether the methodology detects failure, widens bounds or abstains; do not count unsupported narrow certificates as successes.
+
+### Baselines and measurements
+
+Compare observational fit selection, highest affordable fidelity, single-objective decision-based selection, direct robust optimization, fixed global multifidelity selection and query-adaptive selection. Include an oracle with true structural knowledge only for scoring and lower-bounding attainable cost. Make solver effort and evaluation budgets comparable, reporting training and per-query cost separately.
+
+Metrics: actual cost/regret, robust feasibility, economic signal error (sign and magnitude), finite response error, held-out query performance, coverage and width of uncertainty regions, fraction of certified queries, computation and information cost. For continuous domains, separate empirical worst error from a proven upper bound. Use repeated evidence realizations to quantify uncertainty in comparisons.
+
+Ablate structural ambiguity, intervention testing, marginal response testing, lifting, nonanticipativity, cross-query coherence and adaptive acquisition. An improvement that disappears after stronger baselines or held-out regimes is informative, not something to suppress.
+
+## 5. Tractable theorem and algorithm targets
+
+### T1. Information-limited performance
+
+Derive the radius of information or common-action regret floor for the selected class. When exact evaluation is impossible, derive lower bounds by constructing indistinguishable or nearly indistinguishable structural alternatives. Compare those lower bounds to certified performance of proposed representations. Success is a nontrivial gap characterization, not re-proving generic triangle inequalities.
+
+### T2. Uniform objective and implementation bounds
+
+Develop conditions on directed opportunity-set errors, feasible disaggregation and policy interfaces sufficient for uniform regret over a specified objective class. For polytopes and linear objectives use support functions or directional separation; for nonlinear objectives use suitable Lipschitz or structural bounds. Show when convexification loses physically important modes. Distinguish universal lifting from existence of system-dependent disaggregation.
+
+### T3. Response-preserving structural approximations
+
+Characterize when approximations preserve finite differences or directional derivatives of value and outcome mappings. Begin with regular convex parametric problems and use finite changes or set-valued derivatives at regime boundaries. Relate required accuracy to query tolerances rather than preserving every internal parameter. Market-price equivalence needs economic assumptions in addition to sensitivity theory.
+
+### T4. Compositional fidelity allocation
+
+If module error propagation can be bounded by a nonnegative stable matrix $K$, use the small-gain form in [refined foundations](refined-foundations.md) to allocate local fidelity by cost. Investigate how uncertainty in couplings affects those constants and when feedback or active-set changes defeat a uniform bound. Compare compositional certificates to full-system evaluation and identify conservatism.
+
+### T5. Acquisition and adaptive certification
+
+Choose an experiment or refinement that reduces the worst unresolved query radius or certified regret per unit resource cost. A data-acquisition action changes what is observable; a computational refinement changes the representation but not necessarily the evidence. They must be priced and evaluated separately. Compare greedy designs with optimal small-instance acquisition policies and robust information-discovery formulations. Avoid assuming diminishing returns without proof.
+
+## 6. Decision rule for future research
+
+A direction is worth pursuing if it satisfies at least one of the following with a measurable target: strengthens an identifiable conclusion, makes a previously unimplementable decision implementable, provides a new computable certificate, expands a validated query domain, or reduces lifecycle resource cost without sacrificing required fidelity.
+
+Start with the finite and polyhedral setting; move to nonlinear/hybrid or large-scale systems only after the core distinctions are demonstrated. Avoid promising universal applicability, claiming novelty from generality alone, or adding algorithmic complexity without evidence that it addresses a real limitation.
+
+## 7. Deliverables and status
+
+| Deliverable | Status |
+| --- | --- |
+| Refined definitions and conditional mathematical deductions | Drafted |
+| Curated complementary literature | Initial targeted review |
+| Finite diagnostic example | Analytically specified |
+| Benchmark equations and reproducible implementation | Proposed; not implemented |
+| Application-specific theorem and novelty review | Open |
+| Independent real-system validation | Open |
+
+The benchmark, proofs beyond the elementary deductions and empirical experiments remain future research tasks; this document does not assert that they have been completed.
