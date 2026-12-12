@@ -152,4 +152,4 @@ The main theoretical opportunity is not the generic minimax formulation itself. 
 - [PyPSA](https://docs.pypsa.org/): potential energy-system testbed.
 - [NASA-STD-7009](https://standards.nasa.gov/standard/NASA/NASA-STD-7009): credibility and intended-use assessment.
 
-No software dependency is prescribed yet. No benchmark, code, numerical results or real-system certificates have been produced in this initial repository documentation.
+Synthetic benchmarks and reproducible Python checks are now available in [constructive benchmark](constructive-benchmark.md), [coupled benchmark](coupled-benchmark.md) and [research audit](research-audit.md). The audit scripts use Python standard library or NumPy and SciPy as documented. No empirical real-system certificates have been produced. Use [canonical theory](canonical-theory.md) for the current complete methodology, including availability, full-evidence evaluation and resource accounting.
