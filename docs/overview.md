@@ -38,6 +38,8 @@ Optimization queries embed model-specific optimization problems, but simulations
 | [Formal framework](framework.md) | Mathematical objects, master problem, specializations, conditional guarantees and impossibility results |
 | [Methodology and research roadmap](methodology.md) | Representation construction, independent assessment, fidelity selection, experiments and benchmark design |
 | [Annotated literature](literature.md) | Selected foundational and modern research, relevance, limitations and research positioning |
+| [Refined foundations](refined-foundations.md) | Evidence informativity, information compression, common implementation, query-family bounds and procedural design |
+| [Focused research agenda](research-agenda.md) | Ranked theoretical targets, analytic example, benchmarks and falsifiable milestones |
 
 ## Non-negotiable principles
 
