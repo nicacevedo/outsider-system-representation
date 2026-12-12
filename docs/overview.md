@@ -77,3 +77,7 @@ The two existing verification scripts were rerun from byte-identical copies of t
 ## Prospective design and learning-preserving summaries (December 12, 2026)
 
 [Constructive theory VI](prospective-design.md) proves an exact observation-cell vertex criterion for continuous prospective multi-query contracts in a fixed-normal, fixed-slope polyhedral class, constructs an observation-dependent policy, and formalizes continuation-compatible representations. [verify-prospective.py](verify-prospective.py) checks all eight sensor subsets, four minimum-cost contracts, and a future-learning counterexample using exact rational arithmetic.
+
+## Sequential learning and safe approximate representations
+
+[Constructive theory VII](sequential-representation.md) gives an exact finite adaptive acquisition and commitment DP (Proposition 15), implements continuation-compatible history compression, and establishes conservative set-valued update soundness (Proposition 16). [verify-sequential.py](verify-sequential.py) and [verify-closure.py](verify-closure.py) reproduce the 12-world benchmark, adaptive versus fixed costs, deadline effects, 595-history/77-class quotient, and conservative bias compression checks.
