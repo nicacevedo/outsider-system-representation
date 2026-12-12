@@ -207,3 +207,7 @@ The important distinction exposed by this literature is between the information 
 - Multistage decision-dependent information discovery: the complexity and value of adaptive acquisition.
 
 These are targeted follow-up topics, not claims that the corresponding literatures are exhausted.
+
+## Third-stage extension
+
+See [gap-driven literature review](gap-driven-literature.md) and [gap-closure theory](gap-closure-theory.md) for a focused expansion on structural misspecification, falsification and breakdown frontiers, dynamic information preservation, common implementability, adaptive evidence acquisition and computable certification.
