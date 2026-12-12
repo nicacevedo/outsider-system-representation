@@ -123,13 +123,35 @@ def main():
             for j in set(range(4))-set(K):
                 assert set(close(V,tuple(sorted(K+(j,)))))<=set(Z)
     # Exactness for all one-observation fibers from physical histories.
-    level={ROOT}
+    level={ROOT}; levels=[level]
     for t in range(len(DEMAND)):
         level={Z for V in level for a in actions(t) if all(feasible(s,a) for s in V)
                for y,Z in transitions(V,t,a)}
         assert all(close(V,(2,))==V for V in level)
         assert all(compact_fiber(V)==4*len(V)+1 for V in level)
         print('exact reachable sets at depth',t+1,len(level))
+        levels.append(level)
+    # Each absent (p,b) must stay absent: hit all coordinate differences
+    # to an actually present (p_prime,b). This is an exact join criterion.
+    H=set()
+    for level in levels:
+        for V in level:
+            for p,b in product({phys(s) for s in V},{s[1] for s in V}):
+                if (p[0],b,*p[1:]) in V: continue
+                for s in V:
+                    if s[1]==b:
+                        d=frozenset(i for i in range(4) if p[i]!=phys(s)[i])
+                        assert d; H.add(d)
+    valid=[K for K in KEYS if all(set(K)&d for d in H)]
+    for K in KEYS:
+        assert (K in valid)==all(close(V,K)==V for level in levels for V in level)
+    minimal=[K for K in valid if not any(set(J)<set(K) for J in valid)]
+    assert minimal==[(2,),(0,1),(1,3)]
+    assert {h for h in H if not any(g<h for g in H)}=={frozenset((0,2,3)),frozenset((1,2))}
+    print('Minimal exact relation keys:',[name(K) for K in minimal])
+    direct=5*len(ROOT)+sum(5*len(V) for level in levels[1:] for V in level)
+    compact=4*len({phys(s) for s in ROOT})+len({s[1] for s in ROOT})+sum(compact_fiber(V) for level in levels[1:] for V in level)
+    print('Scalar payload slots across all exact state-depth pairs (direct, compact)',direct,compact)
     for tol in ((inf,inf),(F(1,2),1),(F(0),1),(F(1,2),0)):
         results={}
         print('contract stock,gain',tol)
