@@ -15,6 +15,8 @@ SCRIPTS=(
     'verify-joint.py','verify-exchange.py','verify-prospective.py',
     'verify-sequential.py','verify-closure.py','verify-dynamic.py',
     'verify-refinement.py','verify-network.py',
+    'verify-sweep.py','verify-evidence-sweep.py','verify-interface-sweep.py',
+    'verify-mip-sweep.py','verify-task-refinement.py',
 )
 
 
