@@ -85,3 +85,7 @@ The two existing verification scripts were rerun from byte-identical copies of t
 ## Dynamic physical systems and two-sided approximation certificates
 
 [Constructive theory VIII](dynamic-approximation.md) and [verify-dynamic.py](verify-dynamic.py) separate exact information-state performance, optimal actual compressed-controller performance, and conservative outer certificates in a three-period physical storage benchmark. Propositions 17–18 give exact finite restricted-policy synthesis, witness-world lower bounds, and quantitative reached-set/branch certificate and scalar-response bounds.
+
+## Current consolidated research map and regression (December 12, 2026)
+
+Start with [research synthesis](research-synthesis.md) for the current theorem ledger, dependency-based roadmap, new relation-key construction and invariant observational ambiguity results (Propositions 19–20), and full ten-script regression record. The [canonical theory](canonical-theory.md) remains the general problem specification. All prior benchmark scripts and the new [verify-refinement.py](verify-refinement.py) passed; use [verify-all.py](verify-all.py) to rerun the suite. The results remain conditional on the specified synthetic systems and evidence assumptions, not empirical validation or a claim of novelty.
