@@ -212,3 +212,7 @@ A publishable contribution could characterize this frontier for a specified clas
 - How to separate genuinely new theory from data informativity, robust control, goal-oriented reduction, optimal recovery and structural econometrics.
 
 These are explicit research problems, not gaps that can be closed by a literature citation alone.
+
+## December 12 consolidation
+
+[Canonical theory](canonical-theory.md) now specifies separate false-issuance and availability constraints for prospective evidence acquisition and distinguishes these from conditional error given issuance and deployment risk. The [research audit](research-audit.md) records the scope of validated results and explicit open gaps. [Constructive theory IV](behavior-and-certificates.md) adds conditional discrepancy transfer, uncertain-matrix comparator repair and behavioral compression.
