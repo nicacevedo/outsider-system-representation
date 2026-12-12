@@ -254,3 +254,7 @@ $$
 For polyhedral $\Theta(I)$ and action domains, finite $c$, and a fixed $P$, a polyhedral norm (e.g. scaled infinity norm) admits exact vertex maximization because the residual is affine separately in $\theta$ and $a$. This gives a computable approximation test for candidate projections. The reconstructed parameter need not be physically admissible; enforce structural feasibility separately or use a joint projected set and an admissible decoder. The outer selection of $P$, approximate equations, computation and certificate is generally nonconvex.
 
 This result is a linear-algebraic specialization of behavioral equivalence, query-induced sufficiency and system reduction, not a claim of a novel rank theorem. It is valuable because it provides a direct, exact model-construction operation—not merely a decision selector—and makes the interaction of the evidence and objective/intervention families explicit.
+
+## 10. December 12 behavioral extension
+
+The literal affine-map quotient in Proposition 5 is not necessarily a minimum feasible-behavior quotient. [Constructive theory IV](behavior-and-certificates.md) gives an exact minimum linear rank for the latter in the fixed-normal polyhedral class, using gradients of canonical tight support values. Additional full-dimensionality assumptions are needed for the corresponding outcome-map necessity result. See [canonical theory](canonical-theory.md) for the current overall specification.
