@@ -69,3 +69,7 @@ Research concept and mathematical synthesis, not a validated software implementa
 ## Reproduce the validation
 
 The two existing verification scripts were rerun from byte-identical copies of their committed blobs and passed. The independent [verify-audit.py](verify-audit.py) also passed. See [research audit](research-audit.md) for exact hashes, environment and limitations.
+
+## Joint evidence and verified continuous optimization (December 12, 2026)
+
+[Constructive theory V](joint-evidence-and-certification.md) extends the information radius to joint observation errors, implements exact small-instance behavioral-rank enumeration, and integrates correlated observations with physical, economic and decision responses. [verify-joint.py](verify-joint.py) validates the integrated continuous example with exact rational bounds; [verify-exchange.py](verify-exchange.py) closes the outer minimax gap exactly in a two-alternative continuous example. See the theory note for assumptions, exact values and limitations.
