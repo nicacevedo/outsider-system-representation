@@ -205,3 +205,7 @@ The code enumerates 16 fixed sensor subsets per contract, 12 initial augmented w
 5. **G7/G8 lifecycle and credibility:** compare actual measured construction/storage/solver/verification/measurement costs with direct robust, nonadaptive, full-history and approximate-policy baselines; independently justify physical coverage and observation bounds before claiming real-world validity.
 
 The principal link established here is that exact scientific representation and exact learning representation are different optimization targets; adaptive acquisition and irreversible commitments make that difference operationally consequential. The next stage should quantify the price of approximate continuation and derive useful complexity bounds rather than add another umbrella definition.
+
+## Dynamic approximation extension
+
+[Constructive theory VIII](dynamic-approximation.md) separates the actual optimum of a fixed compressed controller architecture from its conservative outer Bellman certificate, with exact genuine-trajectory grouping and lower witnesses. It also introduces terminal directed-excess response bounds and artificial-branch accounting, and implements a physical storage example with evolving inventory and hidden cumulative cost. These extend the soundness result here without asserting general dynamic approximation rates.
