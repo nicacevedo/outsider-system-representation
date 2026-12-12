@@ -241,3 +241,7 @@ Mandatory: epistemic coverage assumptions; query semantics; action and observati
 Optional: Bayesian priors, deep learning, KKT reformulations, a globally fixed model, an exact high-fidelity simulator, a scalar fidelity ordering, or a particular optimization algorithm. Robust worst-case performance is the reference criterion used here; Bayesian expected loss, distributional robustness or controlled chance requirements can be appropriate if their assumptions and trade-offs are explicit.
 
 See [research agenda](research-agenda.md) for tractable problem classes and falsifiable milestones, and [literature](literature.md) for the additional sources underpinning this refinement.
+
+## Third-stage extension
+
+See [gap-driven literature review](gap-driven-literature.md) and [gap-closure theory](gap-closure-theory.md) for a focused expansion on structural misspecification, falsification and breakdown frontiers, dynamic information preservation, common implementability, adaptive evidence acquisition and computable certification.
