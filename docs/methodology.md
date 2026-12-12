@@ -1,6 +1,6 @@
 # Methodology and research roadmap
 
-[Back to overview](../README.md) · [Formal framework](framework.md) · [Literature](literature.md)
+[Back to overview](overview.md) · [Formal framework](framework.md) · [Literature](literature.md) · [Refined foundations](refined-foundations.md) · [Research agenda](research-agenda.md)
 
 ## 1. Research design
 
