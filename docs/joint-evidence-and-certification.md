@@ -249,3 +249,7 @@ Run:
     python docs/verify-exchange.py
 
 This is a full outer minimax proof for one nontrivial continuous two-alternative example, not a general-purpose solver: the common feasible set and LP relaxation are coded for the reference system, exact enumeration is small-scale, and sampled separation can stall. Generalization should implement certified primal/dual bounds for the master, automatic common-feasibility constraints, adaptive uncertainty partitions, and a witness search with convergence conditions. A useful benchmark should compare direct robust formulations and established exchange/global-optimization methods; this work does not establish superiority.
+
+## Prospective and sequential extension
+
+[Constructive theory VI](prospective-design.md) distinguishes the fixed-observation examples above from prospective guarantees over all realizable observations. It provides an exact observation-cell vertex test in a fixed-slope, fixed-normal class and a counterexample showing that exact current physical posterior projection may be insufficient for future evidence updates. Variable-matrix and variable-slope prospective design still requires additional verification.
