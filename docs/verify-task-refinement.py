@@ -116,9 +116,17 @@ class Problem:
             assert cut not in cuts
             cuts.append(cut); sizes.append(len(W))
 
+    def adequate_direct(self,V,tol,width,exact=False):
+        # Independent evaluator: no witness extraction or hitting-set logic.
+        if exact: return V==self.true
+        ids=list(bits(V)); safe=self.safe[ids].all(axis=0)
+        for q,t in enumerate(tol):
+            if not np.any(safe & (self.reg[q][ids].max(axis=0)<=t)): return False
+        return all(t is None or int(w)<=t for w,t in zip(np.ptp(self.targets[ids],axis=0),width))
+
     def exhaustive(self,tol,width,exact=False):
         for i,h in enumerate(self.menu,1):
-            if self.witness(self.outer(h),tol,width,exact) is None: return h,i
+            if self.adequate_direct(self.outer(h),tol,width,exact): return h,i
         return None,len(self.menu)
 
     def greedy(self,tol,width,exact=False):
@@ -142,6 +150,7 @@ def run():
             exact=contract=='exact'; h,c,sizes=P.solve(P.floor,width,exact)
             ref,k=P.exhaustive(P.floor,width,exact)
             assert h==ref and h is not None
+            assert P.adequate_direct(P.outer(h),P.floor,width,exact)
             g=P.greedy(P.floor,width,exact)
             assert P.price(g)>=P.price(h)
             max_witness=max([max_witness]+sizes); total_witness+=sum(sizes)
@@ -156,7 +165,7 @@ def run():
     for contract in ('decision','joint','exact'):
         rr=[r for r in rows if r[1]==contract]
         print(contract,'cases',len(rr),'cost sum',sum(r[2] for r in rr),'greedy sum',sum(r[3] for r in rr),'greedy worse',sum(r[3]>r[2] for r in rr),'checks witness/exhaustive',sum(r[4] for r in rr),sum(r[5] for r in rr),'strict outer',sum(r[6]>r[7] for r in rr))
-        print('patterns',contract,patterns.most_common(0) if not rr else sorted((str(k[1]),v) for k,v in patterns.items() if k[0]==contract))
+        print('patterns',contract,sorted((str(k[1]),v) for k,v in patterns.items() if k[0]==contract))
     paired={name:{r[1]:r[2] for r in rows if r[0]==name} for name,E,B in cases}
     print('joint > decision',sum(v['joint']>v['decision'] for v in paired.values()),'exact > joint',sum(v['exact']>v['joint'] for v in paired.values()),'max witness',max_witness,'total witness entries',total_witness)
     # Coherence relative to each changing set is not downward closed.
