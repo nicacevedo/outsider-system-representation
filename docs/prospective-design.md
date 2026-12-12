@@ -236,3 +236,7 @@ This work advances the project from fixed-data certificates to exact prospective
 - G8: establish physical coverage and observation error bounds from independent evidence; prospective mathematical guarantees remain conditional until that is done.
 
 This stage gives a precise new connection: the required observation refinement, scientific query contract, executable policy, and future-learning interface jointly determine the sufficient representation. They cannot be chosen independently.
+
+## Sequential implementation extension
+
+[Constructive theory VII](sequential-representation.md) implements Proposition 14's exact finite continuation partition, combines it with adaptive experiment selection and an irreversible commitment deadline (Proposition 15), and establishes sound conservative sequential outer updates (Proposition 16). The new synthetic benchmark distinguishes preservation of current physical sets from preservation of latent calibration dependencies. It is a finite reference, not a continuous dynamic solver.
