@@ -182,3 +182,7 @@ This is a definition of the research program. The project has useful exact restr
 ## Constructive implementation notes: dynamic representation loss
 
 [Constructive theory VIII](dynamic-approximation.md) refines the error decomposition for fixed sequential summary/update and safety architectures: exact information floor, best actual restricted-controller regret, returned-policy regret and outer certification conservatism. Its finite reference algorithm enforces one action per summary across genuine histories and separates artificial observation branches from uncertainty within genuinely reached summaries. It supplies conditional metric bounds on terminal loss and scalar response inflation.
+
+## Consolidated research map and relational sufficiency
+
+[Research synthesis](research-synthesis.md) is the current dependency and validation ledger for Propositions 1–20. It extends the constructive program with exact coordinate-conflict hitting sets for lossless joint physical/observation relations, an observation-aware factorization, and invariant observational indistinguishability bounds for adaptive physical operation. These results clarify that exact relation preservation, task-specific adequacy and resource-optimal design differ. The dynamic calibration comparison jointly evaluates regret and exact physical/economic terminal responses. The canonical tuple and prospective validity/availability semantics above remain unchanged.
