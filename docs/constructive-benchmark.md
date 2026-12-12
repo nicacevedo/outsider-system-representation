@@ -167,3 +167,15 @@ The derivations above are analytical. During preparation, the scalar minimax act
 This example closes one conceptual gap: the optimal evidence intensity changes depending on which capabilities the representation must preserve, even with a perfectly specified parametric model and an exact solver. It also supplies a baseline for measuring the cost of compressing an objective domain into a finite action library.
 
 The substantive next benchmark should generalize to multiple coupled devices, unknown structural alternatives and bounded observation noise; preserve a physical mechanism library independently of the action decoder; evaluate common feasible lifting; and vary objective, physical constraints and interventions. Use exact LP/vertex bounds for the first setting and intentionally test violations of the maintained uncertainty class. The present benchmark is too small to establish scalability, empirical validity or novelty relative to existing robust optimization and experimental design literature.
+
+## 8. Diagnostic of structural quotient versus intervention information
+
+Consider three unknown dimensionless parameters $\theta\in[0,1]^3$. Normal operation has a retained response $Y_\theta(a)=a(\theta_1+\theta_2)$ for $a\in[0,1]$, independent of $\theta_3$. The minimal exact linear mechanism coordinate for this query family is $r=\theta_1+\theta_2$, with row span dimension one. If the measurement is $y=\theta_1+\theta_2=1$ without noise, the retained response is exactly identified for all normal actions, although the individual parameters are not.
+
+Now allow a mechanism intervention that disables the second contribution, so that $Y^{i}_\theta(a)=a\theta_1$. The required response span grows from $\operatorname{span}\{(1,1,0)\}$ to $\operatorname{span}\{(1,1,0),(1,0,0)\}$. The existing measurement does not identify the enlarged quotient. In fact $\theta_1\in[0,1]$ and at $a=1$ the intervention response has worst-case scalar estimation error $1/2$. A physically valid additional experiment measuring $\theta_1$ would identify both relevant coordinates, while $\theta_3$ remains irrelevant under the stated query family.
+
+Thus (i) the minimum mechanism dimension changes with intended interventions; (ii) more internal parameters do not necessarily mean more required information; (iii) preserving the normal-operation response exactly does not establish counterfactual fidelity. This example concerns an idealized affine system, not identification of arbitrary nonlinear mechanisms.
+
+## 9. Verification run
+
+The verification script was executed during development using NumPy and SciPy/HiGHS. It completed successfully: 84 scalar LP comparisons, one whole-cell LP comparison, three closed-form assertions (including the cell and realized posterior), enumeration of all eight experiment subsets in the three-world example, and grid checks at five test intensities. The grid worst regrets were 0.19800000, 0.07999982, 0.05333333, 0.05000000 and 0.03999984, respectively. The analytical guarantees do not rely on the grid. The script is a reproducibility aid for this example, not a validated general solver.
