@@ -174,3 +174,7 @@ This is a definition of the research program. The project has useful exact restr
 ## Constructive implementation notes: prospective design
 
 [Constructive theory VI](prospective-design.md) adds an exact finite prospective test for polytopic observation graphs, fixed constraint normals and fixed slopes within structural alternatives, and polyhedral query contracts. Its continuation criterion clarifies when a current-query summary also preserves future experiments and posterior updates. These are restricted constructive specializations of the canonical design, not universal guarantees.
+
+## Constructive implementation notes: adaptive continuation and approximation
+
+[Constructive theory VII](sequential-representation.md) supplies an exact finite robust design recursion with observed transition costs, stopping and irreversible commitments, an executable continuation quotient reference, and a safe conservative update rule based on extensive uncertainty-set closure. It emphasizes that a current scientific representation may be insufficient for future evidence updates, and that infinite conservative cost is an unresolved/insufficient certificate rather than a general impossibility result.
