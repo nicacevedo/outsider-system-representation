@@ -176,7 +176,7 @@ Run from the repository root:
 
 The code requires only Python's standard library. It enumerates 4 worlds, 25 candidate integer actions per world/query, 8 decision queries, all 8 nonadaptive test subsets, and 3 decoder architectures (24 designs). It computes oracle values exactly, then common feasible actions, worst regret, physical/economic radii, illustrative optimal joint designs, native economic response errors and the rational McCormick certificate check. All assertions passed in the preparation run.
 
-The test establishes the existence of distinct information, decoder and native scientific-response limitations. It does not establish that the particular test costs, device coefficients or finite-world library apply to an empirical system. The synthetic truth is assumed to be among the four alternatives; coverage failure and measurement noise are not tested here. A useful next stage is to add correlated noisy observations, continuous parameter-dependent physical constraints and mechanism discrepancy, while retaining exact small-instance references. Larger models should also measure model construction, storage, solution and certification costs rather than assigning them.
+The test establishes the existence of distinct information, decoder and native scientific-response limitations. It does not establish that the particular test costs, device coefficients or finite-world library apply to an empirical system. The synthetic truth is assumed to be among the four alternatives; measurement noise is not tested here; Section 11 adds a deliberate synthetic coverage-failure stress test. A useful next stage is to add correlated noisy observations, continuous parameter-dependent physical constraints and mechanism discrepancy, while retaining exact small-instance references. Larger models should also measure model construction, storage, solution and certification costs rather than assigning them.
 
 ## 9. Research implications
 
@@ -221,3 +221,21 @@ Observing both physical unknowns eventually does not suffice for zero regret if 
 A representation of these systems as static physical opportunity sets with the same uncertainty ranges would not distinguish the early and late revelation cases. Therefore, information timing and nonanticipative action interfaces are part of the physical–economic capability relation, and resource accounting for acquiring information should specify its delivery time and the decisions it can inform.
 
 The script also asserts the theoretical nesting: for each tested schedule, the full-early-information regret is no greater than the staged regret, which is no greater than the regret from early observations alone. All seven timing checks passed during the preparation run using exact fractions. The present extension is deliberately finite and deterministic; it does not model noisy endogenous observations, continuous dynamics or a real experimental process.
+
+## 11. Deliberate structural coverage failure and assumption sensitivity
+
+The previous benchmark assumes that the maintained four-world library covers the true system. To test what happens when that premise fails, enlarge the hypothetical physical family to
+
+$$
+\widetilde U=\{(g,B):g\in\{(3,1),(1,3),(2,2)\},\ B\in\{3,4,5,6,7\}\}.
+$$
+
+The expanded 15-world class retains all original worlds but permits one omitted effectiveness pattern and additional bottleneck capacities. This is an explicitly chosen synthetic stress family, **not an independently justified physical uncertainty set for real equipment**. All expanded worlds have the same baseline observation at zero action, $(0,24)$; baseline fit does not reject the omitted alternatives.
+
+Evaluate the original no-test full decoder without modification across all 15 worlds and all eight decision queries. It violates physical feasibility in 12 of the 120 world/query combinations. This count is a deterministic enumeration, not a probability of real-world failure. For example, at $p=1/5,c=0$, the original decoder $(2,2)$ exceeds an omitted world's capacity $B=3$.
+
+Recompute the common-feasible minimax-regret decoder over the expanded family, still with no additional evidence. It is feasible in every one of the 120 combinations, and its exact worst regret rises from $22/5$ in the original class to $33/5$ in the expanded class. The larger information floor is a cost of the stated additional uncertainty, not of a poorer numerical optimizer. The old decoder's infeasible actions cannot be assigned valid finite regret and compared as if they were feasible.
+
+A noiseless direct capacity observation of 3 would render the original four-world library empty. Under the stipulated observation model this is an explicit falsification event; the method must refuse to certify on the empty set and reconsider the maintained assumptions. Conversely, a nonfalsifying baseline observation does not establish coverage. The expanded library is still a restricted set; mechanisms outside it can invalidate the new guarantee.
+
+The exact checks were added to the verification script and executed successfully. This is a useful template for later assumption-indexed breakdown studies: separate within-class adequacy, coverage failure, detection of falsification, and the resource/regret price of broadening the maintained class.
