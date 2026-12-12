@@ -146,3 +146,7 @@ A successful next stage should provide at least one genuinely nontrivial new cha
 ## 7. Remaining gaps
 
 The project still lacks a real-system uncertainty construction, validated observation error laws, full dynamic/causal identification, a general implementation of the behavioral quotient or partitioned robust solver, compositional guarantees derived for realistic coupled equipment, measured lifecycle cost, independent external validation and a systematic novelty assessment. These are research obligations, not omissions that can be removed by restating the master problem. The audit closes several formalization and reproducibility gaps while preserving these explicit limitations.
+
+## 8. Subsequent validation extension (December 12)
+
+[Constructive theory V](joint-evidence-and-certification.md) records additional executed tests. [verify-joint.py](verify-joint.py) (blob 1e1e2a0502090ecac0c76c8deb567df98cd74c04) checks exact evidence vertices, behavioral ranks, 144 partitioned LP dual proposals yielding nine rational regret brackets, and paired optimized response intervals. [verify-exchange.py](verify-exchange.py) (blob 55d55269d35440f6ced14fe387c45e11981e2b57) checks 66 exact sampled oracle calculations and 96 LP dual proposals, with an exact outer regret optimum 3741/7480. These are small synthetic examples, not empirical tests. The earlier audit remains a record of its original scope. G2/G3 now have executable small-instance references; optimized explicit quotient storage and a generic verified outer solver remain open.
