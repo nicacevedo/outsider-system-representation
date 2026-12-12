@@ -81,3 +81,7 @@ The two existing verification scripts were rerun from byte-identical copies of t
 ## Sequential learning and safe approximate representations
 
 [Constructive theory VII](sequential-representation.md) gives an exact finite adaptive acquisition and commitment DP (Proposition 15), implements continuation-compatible history compression, and establishes conservative set-valued update soundness (Proposition 16). [verify-sequential.py](verify-sequential.py) and [verify-closure.py](verify-closure.py) reproduce the 12-world benchmark, adaptive versus fixed costs, deadline effects, 595-history/77-class quotient, and conservative bias compression checks.
+
+## Dynamic physical systems and two-sided approximation certificates
+
+[Constructive theory VIII](dynamic-approximation.md) and [verify-dynamic.py](verify-dynamic.py) separate exact information-state performance, optimal actual compressed-controller performance, and conservative outer certificates in a three-period physical storage benchmark. Propositions 17–18 give exact finite restricted-policy synthesis, witness-world lower bounds, and quantitative reached-set/branch certificate and scalar-response bounds.
