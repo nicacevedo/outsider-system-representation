@@ -73,3 +73,7 @@ The two existing verification scripts were rerun from byte-identical copies of t
 ## Joint evidence and verified continuous optimization (December 12, 2026)
 
 [Constructive theory V](joint-evidence-and-certification.md) extends the information radius to joint observation errors, implements exact small-instance behavioral-rank enumeration, and integrates correlated observations with physical, economic and decision responses. [verify-joint.py](verify-joint.py) validates the integrated continuous example with exact rational bounds; [verify-exchange.py](verify-exchange.py) closes the outer minimax gap exactly in a two-alternative continuous example. See the theory note for assumptions, exact values and limitations.
+
+## Prospective design and learning-preserving summaries (December 12, 2026)
+
+[Constructive theory VI](prospective-design.md) proves an exact observation-cell vertex criterion for continuous prospective multi-query contracts in a fixed-normal, fixed-slope polyhedral class, constructs an observation-dependent policy, and formalizes continuation-compatible representations. [verify-prospective.py](verify-prospective.py) checks all eight sensor subsets, four minimum-cost contracts, and a future-learning counterexample using exact rational arithmetic.
