@@ -138,10 +138,6 @@ def check_mccormick():
         print('McCormick pieces',n,'upper',upper,'gap',upper-F(1,4))
 
 
-if __name__=='__main__':
-    main()
-    check_joint_designs()
-    check_mccormick()
 
 
 def restricted_value(s,q,m):
@@ -175,8 +171,6 @@ def check_native_signals():
         print('external response module cost',external_cost,'best designs', [v for v in ranked if v[0]==best])
 
 
-if __name__=='__main__':
-    check_native_signals()
 
 
 def staged_regret(early,late):
@@ -218,8 +212,6 @@ def check_timing():
     assert staged_regret(('orientation','capacity'),())==0
 
 
-if __name__=='__main__':
-    check_timing()
 
 
 def check_coverage_stress():
@@ -251,5 +243,11 @@ def check_coverage_stress():
     # If direct noiseless capacity test yields 3, original model library is empty.
     assert not any(s[1]==3 for s in WORLDS)
 
+
 if __name__=='__main__':
+    main()
+    check_joint_designs()
+    check_mccormick()
+    check_native_signals()
+    check_timing()
     check_coverage_stress()
