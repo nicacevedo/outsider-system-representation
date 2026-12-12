@@ -220,3 +220,36 @@ def check_timing():
 
 if __name__=='__main__':
     check_timing()
+
+
+def check_coverage_stress():
+    # Deliberately expanded family, justified only for this synthetic stress test.
+    expanded=tuple(product((0,1,2),range(3,8)))
+    def f(a,s):
+        g=((3,1),(1,3),(2,2))[s[0]]
+        return a[0]+2*a[1],24-g[0]*a[0]-g[1]*a[1]
+    def j(a,s,q):
+        p,c=q; y=f(a,s)
+        return p*y[0]+(1-p)*y[1]
+    opt={(s,q):min(j(a,s,q) for a in ACTIONS if feasible(a,s,q[1]))
+         for s in expanded for q in QUERIES}
+    old_actions={q:minimax(WORLDS,q,'full')[1] for q in QUERIES}
+    violations=[(s,q,old_actions[q]) for s in expanded for q in QUERIES
+                if not feasible(old_actions[q],s,q[1])]
+    assert violations
+    new_actions={q:min((max(j(a,s,q)-opt[s,q] for s in expanded),a)
+                         for a in ACTIONS if all(feasible(a,s,q[1]) for s in expanded))
+                 for q in QUERIES}
+    assert all(feasible(new_actions[q][1],s,q[1]) for s in expanded for q in QUERIES)
+    max_reg=max(r for r,a in new_actions.values())
+    assert max_reg>=evaluate((),'full')[1]
+    print('coverage stress: original decoder violations',len(violations),'of',len(expanded)*len(QUERIES))
+    print('expanded family worlds',len(expanded),'exact worst regret',max_reg)
+    print('one omitted-world violation',violations[0])
+    # At baseline a=(0,0), every expanded world has the same output (0,24).
+    assert all(f((0,0),s)==(0,24) for s in expanded)
+    # If direct noiseless capacity test yields 3, original model library is empty.
+    assert not any(s[1]==3 for s in WORLDS)
+
+if __name__=='__main__':
+    check_coverage_stress()
