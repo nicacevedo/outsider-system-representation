@@ -1,0 +1,54 @@
+# Outsider System Representation
+
+**Research framework for sufficient physical–economic system representation under structural uncertainty.**
+
+## Motivation
+
+An outsider cannot fully observe, identify or computationally reproduce a complex system. Available evidence may include noisy measurements, experiments, physical laws, device properties, economic institutions, prior models, literature and expert knowledge. None of the candidate representations, including the most detailed simulator, is automatically ground truth.
+
+Different combinations of information, mechanisms, granularity, assumptions and algorithms generate different optimal decisions and scientific conclusions. The goal is not simply to choose the best-fitting model or the cheapest nominal optimum. It is to design the least resource-intensive representation that can credibly answer a declared family of questions: feasible behavior, decisions under alternative objectives, physical and economic outcomes, marginal signals, risks and counterfactuals.
+
+Two limitations must be separated:
+- **Epistemic:** evidence may not identify the system or even the answer to a specific query.
+- **Computational:** even sufficiently understood mechanisms may be too expensive to represent or optimize directly.
+
+## Core formulation
+
+Let $S^\dagger$ denote the unknown system, $I$ the evidence and assumptions, $\mathcal U(I)$ the evidence-supported set of plausible systems, $\mathcal Q$ the intended query family, and $\mathfrak R_m$ a representation package indexed by design choices $m$. For query $q$ and fidelity criterion $k$, let $\ell_{q,k}(\mathfrak R_m,S)$ measure the inadequacy of its answer or implemented decision under system $S$.
+
+$$
+\begin{aligned}
+\inf_{m}\quad & C(\mathfrak R_m;\mathcal Q)\\
+\text{subject to}\quad&
+\sup_{S\in\mathcal U(I)}
+\ell_{q,k}(\mathfrak R_m,S)\leq\epsilon_{q,k},
+\quad \forall q\in\mathcal Q,\ \forall k,\\
+&\mathfrak R_m\in\mathfrak R_{\rm adm}.
+\end{aligned}
+$$
+
+$C$ accounts for information, model construction, calibration, computation, implementation, validation and maintenance. $\mathfrak R_{\rm adm}$ imposes justified structural, informational and computational restrictions. Guarantees are conditional on the uncertainty set covering reality and on valid evaluation or certification. The infimum need not be attained; the requirements may be infeasible.
+
+Optimization queries embed model-specific optimization problems, but simulations, comparative statics and causal queries need not. The representation must be independent of any *single* analyst objective while remaining sufficient for its declared uses.
+
+## Research documents
+
+| Document | Purpose |
+| --- | --- |
+| [Formal framework](framework.md) | Mathematical objects, master problem, specializations, conditional guarantees and impossibility results |
+| [Methodology and research roadmap](methodology.md) | Representation construction, independent assessment, fidelity selection, experiments and benchmark design |
+| [Annotated literature](literature.md) | Selected foundational and modern research, relevance, limitations and research positioning |
+
+## Non-negotiable principles
+
+1. No simulator or ensemble consensus is treated as truth without independent justification.
+2. Separate uncertainty about reality from numerical approximation and optimization error.
+3. Preserve physical opportunities, implementability and information patterns, not merely nominal costs.
+4. Preserve marginal responses, finite changes, economic institutions and intervention semantics separately where needed.
+5. Report partial identification and abstain from unsupported precision; do not equate coverage with narrowness.
+6. Judge representation adequacy across an explicit query domain and independent evidence, with noncompensable safety and feasibility requirements.
+7. Allocate additional modeling detail or information to consequential failures, while preserving coherence across queries and modules.
+
+## Status and scope
+
+Research concept and mathematical synthesis, not a validated software implementation or a claim of established novelty. The documents distinguish standard mathematical results from proposed methodology and open problems. No application-specific data, numerical experiments or empirical guarantees are included yet. The framework is domain-agnostic; energy and infrastructure examples are illustrative.
