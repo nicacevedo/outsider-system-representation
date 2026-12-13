@@ -18,6 +18,7 @@ SCRIPTS=(
     'verify-sweep.py','verify-evidence-sweep.py','verify-interface-sweep.py',
     'verify-mip-sweep.py','verify-task-refinement.py',
     'verify-factored-refinement.py',
+    'verify-measurement-certificates.py','verify-profile-envelopes.py',
 )
 
 
