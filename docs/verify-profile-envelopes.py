@@ -16,10 +16,24 @@ def update(V,r,g):
 
 
 def envelopes(L,P,B,q,h):
-    assert h>=1
-    n=len(L); edges=[(s,T) for s,T in P if s]; allowed=set(range(n+1))
+    if not __debug__: raise RuntimeError('Envelope verification requires enabled assertions (no -O).')
+    n=len(L)
+    if n==0 or type(B) is not int or B<0 or type(q) is not int or type(h) is not int or h<1:
+        raise ValueError('Expected a nonempty library, nonnegative integer capacity, integer objective and positive integer grid.')
+    if not all(len(T)==2 and all(len(s)==2 and all(type(x) is int for x in s) and s[0]>0 for s in T) for T in L):
+        raise ValueError('Expected two local alternatives with positive integer resource and integer reward.')
+    for S,T in P:
+        if not all(type(i) is int and 0<=i<n for i in S) or tuple(S)!=tuple(sorted(set(S))):
+            raise ValueError('Invalid factor scope.')
+        if S:
+            if not all(isinstance(z,tuple) and len(z)==len(S) and all(type(x) is int and x in (0,1) for x in z) for z in T):
+                raise ValueError('Invalid binary factor support.')
+        elif not all(type(c) is int and 0<=c<=n for c in T):
+            raise ValueError('Invalid count support.')
+    edges=[(s,T) for s,T in P if s]; allowed=set(range(n+1))
     counts=[T for s,T in P if not s]
     for T in counts: allowed.intersection_update(T)
+    if not allowed: raise ValueError('Inconsistent evidence: empty count support.')
     frontier=[tuple(j for j in range(i) if any(j in s and max(s)>=i for s,T in edges)) for i in range(n+1)]
     ending=[[(s,T) for s,T in edges if max(s)==i] for i in range(n)]
     zero=(0,)*(B+2); D={(0,(),zero):(zero,zero,zero,())}; peak=1
@@ -56,6 +70,7 @@ def envelopes(L,P,B,q,h):
         for i,x in enumerate(w):
             r,g=L[i][x]; actual=update(actual,r,g-q*r)
         assert actual==rep and all((tuple(w[i] for i in s) if s else sum(w)) in T for s,T in P)
+    if not lower: raise ValueError('Inconsistent evidence: no compatible mechanism.')
     return (min(lower),min(witnesses)),(max(witnesses),max(upper)),peak
 
 
