@@ -149,3 +149,7 @@ Highest-value next research: (1) derive independently justified scopes and candi
 ## Critical resource comparison: exact factor baseline
 
 [Critical review](critical-review.md) and [verify-interface-cost-audit.py](verify-interface-cost-audit.py) compare the symmetric all-operating candidate at q=0,1 using the original exact pair-factor relation versus the count-only sufficient outer class. The peak scalar regret DP entry counts are 23 vs 34 (N=8), 47 vs 116 (N=16), and 95 vs 424 (N=32), respectively; both have zero regret. The lower declared predicate-cost design is **not** cheaper on this interface metric. The large-world example establishes nonenumerative structured reasoning, not a computational advantage over the already factored exact baseline. The test concerns one candidate/query, not total memory or synthesis cost. All future measured comparisons must include this exact structured baseline.
+
+## Variable-order sensitivity
+
+[verify-order-audit.py](verify-order-audit.py) and [follow-up audit](critical-review-followup.md) show that relabeling the same complementary-pair relation changes N=20 peak scalar regret states from 59 (adjacent order, width 1) to 16,374 (crossing order, width 10); the sufficient count-only outer relation has 175. Thus neither number of predicates, number of worlds, nor frontier width without numeric statistic dimensions suffices as a resource proxy. Compare reasonable variable orderings, exact factorization, and full workload costs. This is not a general peak-memory or runtime comparison.
