@@ -144,3 +144,7 @@ Other high-value gates: compare against a greedy deletion rule and optimized cor
 ## Factored construction extension
 
 [Constructive theory XII](factored-refinement.md) removes the explicit-world/action-table requirement for a binary single-resource finite-scope evidence class. It derives candidate predicates from the implicit maintained relation, uses exact frontier scalar/profile separation, and constructs decision conflicts through grouped threshold masters. The outer hitting-set master branches on repair sets rather than precomputing a subset list. The earlier explicit reference remains a useful small baseline. Master and profile search can still be exponential; actual lifecycle cost is not established.
+
+## Terminology clarification
+
+As detailed in [follow-up audit](critical-review-followup.md), equal regret optimum with a verified common optimum does not imply equality of the full optimal-action set or regret function. Independent scalar interval preservation is not joint target realizability. Fairbrother et al.'s [definition of optimality-sufficient sets](https://arxiv.org/html/2410.08863v1) includes equality of optimizer sets, a stronger decision-only property than the fixed-floor contract here. Match the guarantee and charge original construction/evaluation before comparing representations.
