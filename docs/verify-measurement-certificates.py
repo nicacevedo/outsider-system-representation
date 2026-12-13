@@ -135,6 +135,10 @@ def independent_count(n,P,pin=(),allowed=None):
     return rec(0,tuple(P),0)
 
 
+def binary_vector(w,n):
+    return isinstance(w,(tuple,list)) and len(w)==n and all(type(x) is int and x in (0,1) for x in w)
+
+
 def value(L,w,B,q):
     # Exact-used-resource recursion, then max over <= capacity. Independent
     # of the producer's at-most-capacity update implementation.
@@ -142,13 +146,16 @@ def value(L,w,B,q):
     for i,x in enumerate(w):
         r,g=L[i][x]; N=dict(D)
         for z,v in D.items():
-            if z+r<=B: N[z+r]=max(N.get(z+r,-10**30),v+g-q*r)
+            if z+r<=B:
+                k=z+r; candidate=v+g-q*r
+                if k not in N or candidate>N[k]: N[k]=candidate
         D=N
     return max(D.values())
 
 
 def verify_conflict(L,B,q,t,W):
-    if not W: return False
+    if type(q) is not int or q not in (0,1) or type(t) is not int: return False
+    if not W or not all(binary_vector(w,len(L)) for w in W): return False
     rows=[]
     for w in W:
         r=tuple(L[i][x][0] for i,x in enumerate(w)); g=tuple(L[i][x][1]-q*r[i] for i,x in enumerate(w))
@@ -214,20 +221,30 @@ def independent_targets(L,P,B,kind,q,allowed=None):
 
 
 def verify_certificate(L,B,measurements,biases,scopes,cost,cert):
-    n=len(L); E=independent_modes(n,measurements,biases); assert sum(independent_count(n,P) for P in E)>0
+    if not __debug__: raise RuntimeError('Certificate verification requires enabled assertions (no -O).')
+    n=len(L)
+    assert n>0 and type(B) is int and B>=0
+    assert all(len(T)==2 and all(len(s)==2 and all(type(x) is int for x in s) and s[0]>0 for s in T) for T in L)
+    assert biases and all(type(b) is int for b in biases) and len(set(biases))==len(biases)
+    def valid_scope(S): return all(type(i) is int and 0<=i<n for i in S) and tuple(S)==tuple(sorted(set(S)))
+    assert all(valid_scope(S) for S in scopes)
+    assert all(S and valid_scope(S) and len(S)==len(w) and all(type(x) is int for x in (*w,c,y,e)) and e>=0 for S,w,c,y,e in measurements)
+    assert len(cost)==len(scopes)+1 and all(type(x) is int and x>0 for x in cost)
+    E=independent_modes(n,measurements,biases); assert sum(independent_count(n,P) for P in E)>0
     M=[]
     assert len(cert['counts'])==len(scopes) and len(cost)==len(scopes)+1
     for S,row in zip(scopes,cert['counts']):
         values=list(product((0,1),repeat=len(S))) if S else list(range(n+1))
         got=[]; assert len(row)==len(values)
         for v,(claim,count) in zip(values,row):
-            assert v==(tuple(claim) if S else claim)
+            assert (binary_vector(claim,len(S)) if S else type(claim) is int) and v==(tuple(claim) if S else claim)
+            assert type(count) is int and count>=0
             z=sum(independent_count(n,P,tuple(zip(S,v)) if S else (),None if S else (v,)) for P in E)
             assert z==count
             if z: got.append(v)
         M.append((S,tuple(got)))
     def in_original(w):
-        return any(all(abs(sum(a*w[i] for i,a in zip(S,v))+c*b-y)<=e for S,v,c,y,e in measurements) for b in biases)
+        return binary_vector(w,n) and any(all(abs(sum(a*w[i] for i,a in zip(S,v))+c*b-y)<=e for S,v,c,y,e in measurements) for b in biases)
     def reject(j,w):
         if j==len(M): return not in_original(w)
         S,T=M[j]; return (tuple(w[i] for i in S) if S else sum(w)) not in T
@@ -237,20 +254,27 @@ def verify_certificate(L,B,measurements,biases,scopes,cost,cert):
         return min(vals),max(vals)
     assert len(cert['targets'])==3 and len(cert['floors'])==len(cert['lower'])==len(cert['actions'])==2
     for (k,q,iv,W),(kk,qq) in zip(cert['targets'],(('probe',0),('gain',0),('gain',1))):
-        assert (k,q)==(kk,qq) and all(in_original(w) for w in W)
+        assert (k,q)==(kk,qq) and type(q) is int and len(W)==2 and all(in_original(w) for w in W)
+        assert len(iv)==2 and all(type(x) is int for x in iv)
         assert tuple(iv)==interval(E,None,k,q)==tuple(target(w,k,q) for w in W)
     for q,(t,W) in enumerate(zip(cert['floors'],cert['lower'])):
-        assert isinstance(t,int) and t>=0
+        assert type(t) is int and t>=0
         if t: assert all(in_original(w) for w in W) and verify_conflict(L,B,q,t-1,W)
+        else: assert not W
     cuts=[]
     for typ,j,W,C in cert['conflicts']:
-        assert all(len(w)==n and all(x in (0,1) for x in w) for w in W)
-        if typ=='decision': assert verify_conflict(L,B,j,cert['floors'][j],W)
+        assert W and all(binary_vector(w,n) for w in W)
+        assert type(j) is int
+        if typ=='decision':
+            assert 0<=j<len(cert['floors']) and verify_conflict(L,B,j,cert['floors'][j],W)
         else:
-            assert typ=='target'; k,q,iv,_=cert['targets'][j]; vals=[target(w,k,q) for w in W]
+            assert typ=='target' and 0<=j<len(cert['targets'])
+            k,q,iv,_=cert['targets'][j]; vals=[target(w,k,q) for w in W]
             assert max(vals)-min(vals)>iv[1]-iv[0]
-        assert tuple(C)==tuple(i for i in range(len(cost)) if any(reject(i,w) for w in W)); assert C
+        assert C and all(type(i) is int for i in C)
+        assert tuple(C)==tuple(i for i in range(len(cost)) if any(reject(i,w) for w in W))
         cuts.append(frozenset(C))
+    assert all(type(j) is int for j in cert['selected'])
     H=frozenset(cert['selected']); assert len(H)==len(cert['selected']) and H<=set(range(len(cost)))
     assert all(H&C for C in cuts)
     price=sum(cost[j] for j in H)
@@ -269,7 +293,7 @@ def verify_certificate(L,B,measurements,biases,scopes,cost,cert):
         counts=[set(M[j][1]) for j in H if not M[j][0]]
         if counts: allowed=set.intersection(*counts)
     for q,(t,a) in enumerate(zip(cert['floors'],cert['actions'])):
-        assert len(a)==n and all(x in (0,1) for x in a)
+        assert binary_vector(a,n)
         for k,lim in [('resource',B),('regret',t)]:
             vals=[independent_max(L,P,B,a,q,k,allowed) for P in Z]
             assert max(v for v in vals if v is not None)<=lim
@@ -346,4 +370,6 @@ def main():
     print('omitted bias: consistent wrong physical mode without reference; falsified with reference')
     print('All measurement-certificate assertions passed.')
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    if not __debug__: raise RuntimeError('Assertions must remain enabled (no -O).')
+    main()
