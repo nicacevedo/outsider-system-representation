@@ -153,3 +153,7 @@ Highest-value next research: (1) derive independently justified scopes and candi
 ## Variable-order sensitivity
 
 [verify-order-audit.py](verify-order-audit.py) and [follow-up audit](critical-review-followup.md) show that relabeling the same complementary-pair relation changes N=20 peak scalar regret states from 59 (adjacent order, width 1) to 16,374 (crossing order, width 10); the sufficient count-only outer relation has 175. Thus neither number of predicates, number of worlds, nor frontier width without numeric statistic dimensions suffices as a resource proxy. Compare reasonable variable orderings, exact factorization, and full workload costs. This is not a general peak-memory or runtime comparison.
+
+## December 13 input-domain audit
+
+[Current assurance audit](current-assurance-audit.md) reproduces invalid-scope, invalid-pin, undefined-kind and duplicate-pin failures in the original scalar frontier interface. The implementation now validates declared domains and materializes factor iterators. [verify-frontier-domain.py](verify-frontier-domain.py) passed 3,328 comparisons with exhaustive enumeration using the matched extracted patched oracle functions; complete post-patch module and dependent regression execution remain pending. These implementation defects are not counterexamples to P26 within its mathematical assumptions.
