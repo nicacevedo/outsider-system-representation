@@ -22,6 +22,7 @@ SCRIPTS=(
     'verify-certificate-adversarial.py','verify-independent-sensor-audit.py',
     'verify-interface-cost-audit.py',
     'verify-profile-audit.py','verify-order-audit.py','verify-certificate-crosscheck.py',
+    'verify-frontier-domain.py',
 )
 
 
