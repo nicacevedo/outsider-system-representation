@@ -266,6 +266,21 @@ def run():
     H,k,tr,peak,w=refine(L,M,cost,B,tol,targets)
     assert H is not None and not contract(L,tuple(M[j] for j in H),B,tol,targets)[0]
     print('heterogeneous scale',10,'floor',tol,'joint key',H,'targets',targets,'calls',k,'trials',tr,'peak',peak,'witness',w)
+    # Binding capacities: genuinely nonzero paired responses, and a query-driven
+    # refinement that decision-only optimization would not discover.
+    for n,seed,B in ((6,0,5),(6,1,8),(6,3,4),(8,3,8),(10,1,10),(12,1,12)):
+        L,P,M,cost,_=instance(n,seed); tol=tuple(floor(L,P,B,q) for q in (0,1))
+        targets=tuple((kind,q,endpoints(L,P,B,kind,q)[0]) for kind,q in [('probe',0),('gain',0),('gain',1)])
+        d=refine(L,M,cost,B,tol,()); j=refine(L,M,cost,B,tol,targets)
+        assert d[0] is not None and j[0] is not None
+        dc,jc=(sum(cost[i] for i in h[0]) for h in (d,j)); assert dc<=jc
+        assert any(iv[1]>0 for kind,q,iv in targets if kind=='gain')
+        if n==6:
+            assert dc<jc
+            menu=sorted((sum(cost[i] for i in H),sum(1<<i for i in H),H) for k in range(len(M)+1) for H in combinations(range(len(M)),k))
+            for h,T in ((d,()),(j,targets)):
+                assert h[0]==next(H for c,mask,H in menu if explicit(L,tuple(M[i] for i in H),B,tol,T))
+        print('binding',n,seed,B,'floor',tol,'targets',targets,'decision/joint',d,j,'costs',dc,jc,'worlds',scan(L,P,0),scan(L,tuple(M[i] for i in j[0]),0),flush=True)
     for n in (8,12,16,24,32):
         start=perf_counter(); L,P,M,cost,B=instance(n); tol=(0,0)
         # Verify exact floor using a feasible full-service action and regret DP.
