@@ -113,3 +113,7 @@ Read [critical-review.md](critical-review.md) before interpreting the research l
 ## Current corrective follow-up
 
 [Follow-up critical audit](critical-review-followup.md) records two additional false-bracket counterexamples outside P30's integer/positive-resource domain and the patched envelope function, full current measurement-checker and factored-refinement executions, 96 independent certificate optimum crosschecks and 2,560 independent profile-bracket checks. Ordering changes exact DP peak entries from 59 to 16,374 at N=20, while count-only outer has 175. The runner lists 25 tests; seven were freshly executed in the follow-up. No complete current regression, general resource advantage, empirical or formal verification claim.
+
+## Current-source assurance audit (December 13)
+
+[Current assurance audit](current-assurance-audit.md) supplements the [critical review](critical-review.md) and [follow-up](critical-review-followup.md). It records current source identities, fresh local-link inspection, four reproduced malformed frontier requests and their correction, and 3,328 independent finite count/separation comparisons against the extracted patched oracle functions. The 26-program runner is registered but not freshly executed as a whole. No full post-patch regression, empirical coverage, lifecycle optimum or publication priority is established.
