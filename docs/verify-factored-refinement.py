@@ -20,7 +20,32 @@ def scan(L,P,B,a=None,q=0,kind='count',pin=()):
     Scalar kinds: resource, regret, probe-min/max; profile: paired gain min/max.
     A profile is an entire fixed-mechanism at-most-budget value curve.
     """
-    n=len(L); pinned=dict(pin); edges=[(s,T) for s,T in P if s]
+    if not __debug__:
+        raise RuntimeError('Separation verification requires enabled assertions (no -O).')
+    n=len(L)
+    if n==0 or type(B) is not int or B<0 or type(q) is not int:
+        raise ValueError('Expected nonempty local library, nonnegative integer capacity and integer objective.')
+    if not all(len(T)==2 and all(len(s)==2 and all(type(v) is int for v in s) and s[0]>0 for s in T) for T in L):
+        raise ValueError('Expected two positive-resource integer local alternatives per module.')
+    if kind not in ('count','resource','regret','probe-min','probe-max','gain-min','gain-max'):
+        raise ValueError('Unknown separation kind.')
+    if kind in ('resource','regret') and (not isinstance(a,(list,tuple)) or len(a)!=n or not all(type(x) is int and x in (0,1) for x in a)):
+        raise ValueError('Expected a binary candidate action of length n.')
+    # Materialize once: validation and later inference must see the same factors.
+    P=tuple((tuple(S),tuple(T)) for S,T in P)
+    for S,T in P:
+        if not all(type(i) is int and 0<=i<n for i in S) or S!=tuple(sorted(set(S))):
+            raise ValueError('Invalid factor scope.')
+        if S:
+            if not all(isinstance(z,tuple) and len(z)==len(S) and all(type(x) is int and x in (0,1) for x in z) for z in T):
+                raise ValueError('Invalid binary factor support.')
+        elif not all(type(c) is int and 0<=c<=n for c in T):
+            raise ValueError('Invalid count support.')
+    P=tuple((S,frozenset(T)) for S,T in P)
+    pin=tuple(pin)
+    if not all(type(i) is int and 0<=i<n and type(x) is int and x in (0,1) for i,x in pin) or len({i for i,x in pin})!=len(pin):
+        raise ValueError('Invalid or duplicate pinned variable.')
+    pinned=dict(pin); edges=[(s,T) for s,T in P if s]
     counts=[T for s,T in P if not s]; allowed=set(range(n+1))
     for T in counts: allowed.intersection_update(T)
     if not allowed: return 0 if kind=='count' else None
