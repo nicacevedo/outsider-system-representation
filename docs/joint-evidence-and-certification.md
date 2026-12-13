@@ -191,7 +191,7 @@ The single-mechanism decision example has a special common action minimizing eve
 
 ### Proposition 12 (certified witness-exchange bracket)
 
-Let $A_\cap$ be a nonempty compact common feasible action polytope, and let $P$ be a compact joint mechanism–comparator graph. For a fixed linear outcome objective with slope $g_\theta$ (minimization convention), define
+Let $A_\cap$ be a nonempty compact common feasible action polytope, and let $P$ be a compact joint mechanism–comparator graph. For a fixed linear outcome objective with slope $g_\theta$ (minimization convention), assume the slope is continuous on the compact mechanism domain (as in the affine benchmark), so the regret maximum is finite and attained. More generally use a finite supremum and sufficient conditions for the minimization below. Define
 
 $$
 r_*=\min_{a\in A_\cap}\max_{(\theta,b)\in P} g_\theta^\top(a-b).
