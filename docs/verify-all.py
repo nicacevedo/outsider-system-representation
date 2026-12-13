@@ -20,6 +20,7 @@ SCRIPTS=(
     'verify-factored-refinement.py',
     'verify-measurement-certificates.py','verify-profile-envelopes.py',
     'verify-certificate-adversarial.py','verify-independent-sensor-audit.py',
+    'verify-interface-cost-audit.py',
 )
 
 
